@@ -2,7 +2,7 @@
 <section class="hero" aria-label="研究部会の紹介">
   <div class="wrap hero-inner">
     <p class="hero-lead">
-      {{- range .Params.lead }}<span class="phrase">{{ . }}</span>{{ end -}}
+      {{- .Params.lead -}}
     </p>
     <p class="hero-links">
       <a class="button" href="{{ "events/" | relURL }}">過去の開催</a>
