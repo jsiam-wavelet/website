@@ -200,8 +200,6 @@ p { margin: 0 0 1em; }
   line-height: 1.7;
   letter-spacing: 0.03em;
 }
-/* 文の区切り（phrase）の途中では改行しない。行に収まらないときは区切りの位置で次の行へ */
-.phrase { display: inline-block; }
 .hero-links {
   display: flex;
   flex-wrap: wrap;
@@ -524,8 +522,7 @@ html[lang="en"] body { line-height: 1.7; }
     padding-top: 1.25rem;
     padding-bottom: 1.25rem;
   }
-  .event-date { color: var(--accent); padding-top: 0; }
-  .date-text { color: inherit; }
+  .event-date { padding-top: 0; }
   .event-time { display: inline; margin-left: 0.75em; }
 
   .year-nav a { padding-top: 0.4rem; padding-bottom: 0.4rem; }
