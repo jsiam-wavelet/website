@@ -24,18 +24,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-
 html {
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 1.5rem;
-}
-
-/* パソコンなど広い画面では、全体の文字をひとまわり大きくする（16px → 17px）。
-   大きさの指定はすべて rem（この値に対する倍率）なので、余白や列の幅も同じ割合で大きくなる。 */
-@media (min-width: 64rem) {
-  html { font-size: 106.25%; }
 }
 
 body {
