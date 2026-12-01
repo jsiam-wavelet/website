@@ -2,7 +2,7 @@
 <section class="hero" aria-label="研究部会の紹介">
   <div class="wrap hero-inner">
     <p class="hero-lead">
-      {{- range $i, $p := .Params.lead }}{{ if and (gt $i 0) (eq (index $.Params.lead (sub $i 1)) "日本応用数理学会") }} {{ end }}<span class="phrase">{{ $p }}</span>{{ end -}}
+      {{- range .Params.lead }}<span class="phrase">{{ . }}</span>{{ end -}}
     </p>
     <p class="hero-links">
       <a class="button" href="{{ "events/" | relURL }}">過去の開催</a>
