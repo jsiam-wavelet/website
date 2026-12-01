@@ -1,0 +1,57 @@
+# 毎日の再ビルド
+#
+# 「開催予定」と「過去の開催」は、サイトを作った時点の日付で振り分けられます。
+# 開催日を過ぎた催しが自動で「過去の開催」に移るよう、毎日「サイトを公開」を実行し直します。
+#
+# このファイルを「サイトを公開」(deploy.yml) と分けているのは、GitHub の仕様で
+# 「60日間リポジトリに動きがないと、定期実行のワークフローは自動で止められる」ためです。
+# 万一こちらが止まっても、ファイルを追加したときの公開（deploy.yml）は影響を受けません。
+# 止まったときの直し方は README.md の「トラブル時に確認すること」を見てください。
+
+name: 毎日の再ビルド
+
+on:
+  schedule:
+    # 時刻は協定世界時（UTC）で書く。日本時間は +9 時間。
+    - cron: "17 15 * * *"   # 毎日 0:17（日本時間）ごろ
+    - cron: "47 21 * * *"   # 毎日 6:47（日本時間）ごろ（1回目が実行されなかった場合の予備）
+  workflow_dispatch:
+
+permissions:
+  actions: write   # 「サイトを公開」の実行と、その結果の確認に必要
+  checks: read     # 結果の確認（gh run watch）が使うことがある
+
+jobs:
+  rebuild:
+    name: 再ビルドを依頼する
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: 「サイトを公開」を実行し、終わるまで待つ（失敗していたらこの実行も失敗にする）
+        # こうしておくと、夜間の公開が失敗したときに「毎日の再ビルド」に赤い×が付き、気づける。
+        timeout-minutes: 20
+        run: |
+          list() { gh run list --repo "${GITHUB_REPOSITORY}" --workflow deploy.yml --event workflow_dispatch --limit 5 --json databaseId --jq "$1"; }
+          # 依頼する前の、いちばん新しい実行の番号を控える（なければ 0）
+          before=$(list '.[0].databaseId // 0')
+          gh workflow run deploy.yml --repo "${GITHUB_REPOSITORY}" --ref "${GITHUB_REF_NAME}"
+          # それより新しい番号の実行が一覧に現れるまで待つ（15秒おきに最大20回＝5分）
+          run_id=""
+          for i in $(seq 1 20); do
+            sleep 15
+            run_id=$(list "[.[].databaseId | select(. > ${before})] | min // empty")
+            if [ -n "${run_id}" ]; then break; fi
+          done
+          if [ -z "${run_id}" ]; then
+            echo "::error::依頼した「サイトを公開」の実行が5分たっても見つかりません。"
+            exit 1
+          fi
+          echo "確認する実行: ${run_id}"
+          gh run watch "${run_id}" --repo "${GITHUB_REPOSITORY}" --exit-status
+
+      - name: 定期実行が自動で止められないようにする
+        # 60日ルールへの対策。公開が失敗した日も実行し、これ自体が失敗しても全体の結果には影響させない。
+        if: always()
+        continue-on-error: true
+        run: gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/daily.yml/enable"
