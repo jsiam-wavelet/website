@@ -1,0 +1,53 @@
+{{ define "hero" }}
+<section class="hero" aria-label="研究部会の紹介">
+  <div class="wrap hero-inner">
+    <p class="hero-lead">
+      {{- range $i, $p := .Params.lead }}{{ if and (gt $i 0) (eq (index $.Params.lead (sub $i 1)) "日本応用数理学会") }} {{ end }}<span class="phrase">{{ $p }}</span>{{ end -}}
+    </p>
+    <p class="hero-links">
+      <a class="button" href="{{ "events/" | relURL }}">過去の開催</a>
+      <a class="button" href="{{ "about/" | relURL }}#入会問い合わせ">入会・お問い合わせ</a>
+    </p>
+  </div>
+</section>
+{{ end }}
+
+{{ define "main" }}
+{{- /* content/events/ の全イベントを、開催予定（開催中を含む）と過去に分ける */ -}}
+{{- $upcoming := slice -}}
+{{- $past := slice -}}
+{{- range (where site.RegularPages "Section" "events").ByDate -}}
+  {{- if eq (partial "event-status.html" .) "past" -}}
+    {{- $past = $past | append . -}}
+  {{- else -}}
+    {{- $upcoming = $upcoming | append . -}}
+  {{- end -}}
+{{- end }}
+
+<section class="home-section home-upcoming" aria-labelledby="upcoming">
+  <h2 id="upcoming">開催予定</h2>
+  {{- if $upcoming }}
+  <ol class="events">
+    {{- range $upcoming }}
+    {{ partial "event.html" . }}
+    {{- end }}
+  </ol>
+  {{- else }}
+  <p class="empty">現在，開催予定の催しはありません．決まり次第，このページでお知らせします．</p>
+  {{- end }}
+</section>
+
+{{- with $past }}
+<section class="home-section" aria-labelledby="recent">
+  <div class="section-head">
+    <h2 id="recent">最近の開催</h2>
+    <a class="section-more" href="{{ "events/" | relURL }}">すべて見る（{{ len . }}件）</a>
+  </div>
+  <ol class="events">
+    {{- range first 3 (collections.Reverse .) }}
+    {{ partial "event.html" . }}
+    {{- end }}
+  </ol>
+</section>
+{{- end }}
+{{ end }}

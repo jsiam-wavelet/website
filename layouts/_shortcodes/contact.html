@@ -1,0 +1,2 @@
+{{- /* 本文の中に問い合わせ先を表示する。使い方： {{< contact >}} ／ 英語は {{< contact lang="en" >}} */ -}}
+{{ partial "contact.html" (dict "lang" (.Get "lang" | default "ja")) }}

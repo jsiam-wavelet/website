@@ -1,0 +1,20 @@
+{{- /* 開催日を「2026年11月14日（土）〜15日（日）」の1行で出力する。date_text があればそれをそのまま出す。 */ -}}
+{{- if isset .Params "date_text" -}}
+{{- /* date_text を書いた場合はその文字を出す（空なら何も出さない） */ -}}
+{{- with .Params.date_text }}<span class="date-text">{{ . }}</span>{{ end -}}
+{{- else -}}
+{{- $s := .Date -}}
+<span class="date-line"><time datetime="{{ $s.Format "2006-01-02" }}">{{ $s | time.Format "2006年1月2日（Mon）" }}</time>
+{{- with .Params.end_date -}}
+  {{- $r := try (time.AsTime .) -}}
+  {{- if not $r.Err -}}
+  {{- $e := $r.Value -}}
+  {{- if ne ($e.Format "2006-01-02") ($s.Format "2006-01-02") -}}
+    {{- $layout := "2日（Mon）" -}}
+    {{- if ne $e.Year $s.Year }}{{ $layout = "2006年1月2日（Mon）" }}{{ else if ne $e.Month $s.Month }}{{ $layout = "1月2日（Mon）" }}{{ end -}}
+    〜<time datetime="{{ $e.Format "2006-01-02" }}">{{ $e | time.Format $layout }}</time>
+  {{- end -}}
+  {{- end -}}
+{{- end -}}
+</span>
+{{- end -}}

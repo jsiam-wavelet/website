@@ -1,0 +1,26 @@
+{{- /*
+  イベントの link を検査して、リンク先のアドレスを返す（link がなければ空）。
+  ・"https://…" は外部の案内ページ。
+  ・"/files/xxx.pdf" のように、サイトに置いたファイルも指定できる。
+*/ -}}
+{{- $url := "" -}}
+{{- with .Params.link -}}
+  {{- $file := "" }}{{ with $.File }}{{ $file = .Path }}{{ end -}}
+  {{- $raw := strings.TrimSpace (printf "%v" .) -}}
+  {{- $path := index (findRE `^[^?#]*` $raw 1) 0 -}}
+  {{- if hasPrefix $raw "/" -}}
+    {{- if and (hasPrefix $path "/files/") (not (fileExists (printf "static%s" $path))) -}}
+      {{- errorf "【イベントの書き方の誤り】content/%s の link（%s）にあたるファイルが static フォルダにありません。" $file $raw -}}
+    {{- end -}}
+    {{- $url = strings.TrimPrefix "/" $raw | relURL -}}
+  {{- else if findRE `^https?://[^\s/]+` $raw -}}
+    {{- $host := (urls.Parse $raw).Host -}}
+    {{- if or (findRE `(^|\.)example\.` $host) (not (strings.Contains $host ".")) (strings.Contains $raw "…") -}}
+      {{- errorf "【イベントの書き方の誤り】content/%s の link がひな形の例（%s）のままです。書き換えるか、行ごと消してください。" $file $raw -}}
+    {{- end -}}
+    {{- $url = $raw -}}
+  {{- else -}}
+    {{- errorf "【イベントの書き方の誤り】content/%s の link（%s）は https:// か / で始めてください。" $file $raw -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

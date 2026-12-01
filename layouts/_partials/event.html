@@ -1,0 +1,48 @@
+{{- /*
+  一覧の中の1件分。呼び出し方： partial "event.html" .
+  イベントごとのページは作らないので、必要な情報はすべてここに出す。
+  題名は、link があれば案内ページ（またはPDF）へのリンクになる。
+*/ -}}
+{{- $p := . -}}
+{{- $status := partial "event-status.html" $p -}}
+{{- $url := partial "event-url.html" $p -}}
+<li class="event">
+  <p class="event-date">
+    {{- partial "event-date.html" $p -}}
+    {{- with $p.Params.time }}<span class="event-time">{{ . }}</span>{{ end -}}
+  </p>
+  <div class="event-main">
+    <p class="event-kind">
+      {{- with $p.Params.kind }}<span class="kind">{{ . }}</span>{{ end -}}
+      {{- if eq $status "ongoing" }}<span class="badge">開催中</span>{{ end -}}
+    </p>
+    <h3 class="event-title">
+      {{- if $url -}}
+        <a href="{{ $url }}">{{ $p.Title }}</a>
+        {{- if hasSuffix (lower (index (findRE `^[^?#]*` $url 1) 0)) ".pdf" }}<span class="file-type">PDF</span>{{ end -}}
+      {{- else -}}
+        {{ $p.Title }}
+      {{- end -}}
+    </h3>
+    {{- with $p.Params.talk }}
+    {{- range (slice | append .) }}
+    <p class="event-talk">{{ . }}</p>
+    {{- end }}
+    {{- end }}
+    {{- with $p.Params.speaker }}
+    <p class="event-speaker">{{ . }}</p>
+    {{- end }}
+    {{- with $p.Params.note }}
+    <p class="event-note">{{ . }}</p>
+    {{- end }}
+    {{- with $p.Params.venue }}
+    <p class="event-venue">{{ . }}</p>
+    {{- end }}
+    {{- with $p.Content }}
+    <details class="event-details">
+      <summary>{{ $p.Params.details_label | default "プログラム" }}</summary>
+      <div class="prose">{{ . }}</div>
+    </details>
+    {{- end }}
+  </div>
+</li>

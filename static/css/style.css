@@ -1,0 +1,548 @@
+/*
+  ウェーブレット研究部会サイトのスタイル（手書きの1ファイル）
+  ・色やページの横幅を変えたいときは、すぐ下の :root の値だけを書き換えてください。
+  ・外部のフォントやライブラリは読み込んでいません。
+*/
+
+:root {
+  --accent: #1f588f;        /* アクセント色（リンク、見出しの印） */
+  --text: #1c2126;          /* 本文 */
+  --muted: #5d6873;         /* 補足の文字 */
+  --line: #dfe6ec;          /* 罫線 */
+  --tint: #f4f8fb;          /* ごく薄い背景 */
+  --rule-soft: #5d86ad;     /* 設立趣旨の枠と小見出しの縦線（紺より少し薄い青） */
+  --bg: #ffffff;
+
+  --page: 76rem;            /* ページの最大の横幅 */
+  --date-col: 17.5rem;       /* 一覧の日付の列の幅（日付が1行に収まる幅） */
+
+  --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Yu Gothic",
+          "Noto Sans JP", "Noto Sans CJK JP", Meiryo, system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  margin: 0;
+  /* 内容が短いページでも、フッターが画面の下端に来るようにする */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.85;
+  overflow-wrap: break-word;   /* 古いブラウザ向け */
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+main { flex: 1 0 auto; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--page);
+  /* 古いブラウザ向け（下の2行が効かない場合） */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: #799bbc;   /* アクセント色を薄めた色 */
+}
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible, .skip:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -999rem;
+  top: 0.5rem;
+  background: var(--bg);
+  padding: 0.25rem 0.75rem;
+}
+.skip:focus { left: 0.5rem; z-index: 1; }
+
+/* ---------- ヘッダー ---------- */
+
+.site-header {
+  border-top: 4px solid var(--accent);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 2.5rem;
+  padding-top: 1.75rem;
+  padding-bottom: 1.1rem;
+}
+
+.site-heading { margin: 0; font: inherit; letter-spacing: 0; }
+
+.site-name {
+  display: inline-block;
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1.35;
+}
+.site-society {
+  display: block;
+  font-size: 1.125rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.site-title {
+  display: block;
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+html[lang="en"] .site-society,
+html[lang="en"] .site-title { letter-spacing: 0.01em; }
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  font-size: 0.9375rem;
+}
+.site-nav a {
+  display: inline-block;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.site-nav a:hover { border-bottom-color: var(--line); }
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- 本文まわり ---------- */
+
+main { padding-top: 3rem; padding-bottom: 4.5rem; }
+
+h1, h2, h3 { line-height: 1.5; }
+
+h1 {
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin: 0 0 1.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 3.5rem 0 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--text);
+}
+
+p { margin: 0 0 1em; }
+
+/* ---------- トップ：冒頭の帯 ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #edf3f9 0%, #f7fafc 70%, #ffffff 100%);
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+/* 文章の上に、アクセント色の短い線を引く */
+.hero-lead::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-bottom: 1.25rem;
+  background: var(--accent);
+}
+.hero-lead {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+}
+/* 文の区切り（phrase）の途中では改行しない。行に収まらないときは区切りの位置で次の行へ */
+.phrase { display: inline-block; }
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.75rem 0 0;
+}
+.button {
+  display: inline-block;
+  padding: 0.55rem 1.25rem;
+  border: 1px solid #9ab4cd;   /* 枠は薄い青 */
+  border-radius: 3px;
+  background: var(--bg);
+  color: #3a74a8;              /* 文字はアクセント色を少し明るくした青（白地で読みやすさの基準 4.5:1 以上） */
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.button:hover { border-color: var(--accent); background: var(--accent); color: #fff; }
+.button::after { content: " →"; }
+
+/* ---------- 研究部会について・English：見出しと箇条書きのまま、色を少し足す ---------- */
+
+.page-title::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-bottom: 1rem;
+  background: var(--accent);
+}
+.page .prose li::marker { color: var(--accent); }
+
+/* 設立趣旨（本文では引用の > で書く）を、薄い色の枠に入れる */
+.page .prose blockquote {
+  margin: 0 0 1rem;
+  padding: 1.1rem 1.4rem;
+  border-left: 4px solid var(--rule-soft);
+  border-radius: 3px;
+  background: #f7fafd;   /* 設立趣旨の枠は、ほかの薄い背景よりさらに薄く */
+  color: var(--text);
+  font-size: 1.0625rem;
+  line-height: 2;
+}
+.page .prose blockquote p { margin: 0; }
+
+/* ---------- トップ：開催予定と最近の開催 ---------- */
+
+.home-section h2 { margin-top: 0; }
+.home-section + .home-section { margin-top: 3.5rem; }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 2px solid var(--text);
+}
+.section-head h2 { margin: 0; padding-bottom: 0.5rem; border-bottom: 0; }
+.section-more { font-size: 0.9375rem; }
+.section-more::after { content: " →"; }
+
+/* 開催予定はカードにして目立たせる */
+.home-upcoming .events { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.home-upcoming .event {
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 3px;
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(20, 45, 80, 0.06);
+}
+.home-upcoming .event-date { font-weight: 600; color: var(--accent); }
+.home-upcoming .event-title { font-size: 1.1875rem; }
+
+.lead-note { color: var(--muted); margin: 0 0 2rem; }
+.empty {
+  margin: 1.25rem 0 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px dashed #c3d0dc;
+  border-radius: 3px;
+  background: var(--tint);
+  color: var(--muted);
+}
+.more { margin-top: 1.5rem; }
+
+/* ---------- イベント一覧（日付 ｜ 内容 の2列） ---------- */
+
+.events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.event {
+  display: grid;
+  grid-template-columns: var(--date-col) minmax(0, 1fr);
+  column-gap: 2rem;
+  padding-top: 1.4rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.event p { margin: 0; }
+
+.event-date {
+  font-size: 0.9375rem;
+  font-feature-settings: "tnum";
+  line-height: 1.7;
+  padding-top: 0.15rem;
+}
+/* 開催日は必ず1行で出す */
+.date-line { white-space: nowrap; }
+.date-text { color: var(--muted); }
+.event-time {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.event-main > .event-kind { line-height: 1.4; margin-bottom: 0.35rem; }
+.kind {
+  display: inline-block;
+  padding: 0 0.6em;
+  border: 1px solid #9ab4cd;   /* アクセント色を薄めた色 */
+  border-radius: 2px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.badge {
+  display: inline-block;
+  margin-left: 0.5em;
+  padding: 0 0.6em;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.event-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.6;
+  margin: 0;
+}
+.event-title a { text-decoration-color: #9fb0c0; }
+.event-title a:hover { text-decoration-color: currentColor; }
+.file-type {
+  margin-left: 0.5em;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.event-talk, .event-speaker, .event-note, .event-venue {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+.event-main > .event-title + p { margin-top: 0.35rem; }
+.event-main > p + p:not(.event-title) { margin-top: 0.25rem; }
+.event-speaker, .event-note { color: var(--muted); }
+
+.event-details { margin-top: 0.6rem; font-size: 0.9375rem; }
+.event-details summary {
+  cursor: pointer;
+  color: var(--accent);
+  width: max-content;
+  max-width: 100%;
+}
+.event-details .prose { margin-top: 0.75rem; padding: 0.25rem 0 0 1rem; border-left: 2px solid var(--line); }
+.event-details .prose h2 { font-size: 1rem; margin-top: 0; }
+.event-details .prose h3 { font-size: 0.9375rem; }
+
+/* ---------- 過去の開催：広い画面では、左に年の目次 ---------- */
+
+.archive {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  column-gap: 2.5rem;
+  align-items: start;
+}
+
+.year-nav {
+  position: sticky;
+  top: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+}
+.year-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0 0.25rem 0.9rem;
+  border-left: 2px solid var(--line);
+  font-size: 0.9375rem;
+  font-feature-settings: "tnum";
+}
+.year-nav a { display: inline-block; padding-top: 0.15rem; padding-bottom: 0.15rem; text-decoration: none; }
+.year-nav a:hover { text-decoration: underline; }
+
+.year h2 { margin-top: 3rem; }
+.year:first-child h2 { margin-top: 0; }
+
+/* ---------- 文章のページ（研究部会について、English）と、プログラムなどの本文 ---------- */
+
+.prose h2 { font-size: 1.25rem; margin-top: 3rem; margin-bottom: 1.25rem; }
+.prose > h2:first-child { margin-top: 0; }
+.prose h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin: 2.25rem 0 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--rule-soft);
+}
+.prose h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin: 1.75rem 0 0.25rem;
+}
+.prose ul, .prose ol { padding-left: 1.5em; margin: 0 0 1rem; }
+.prose li + li { margin-top: 0.25rem; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+.prose blockquote {
+  margin: 1.25em 0;
+  padding: 0.1em 0 0.1em 1em;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+.prose table { border-collapse: collapse; margin: 0 0 1.25em; font-size: 0.9375rem; }
+.prose th, .prose td { border-bottom: 1px solid var(--line); padding: 0.5rem 1rem 0.5rem 0; text-align: left; vertical-align: top; }
+.prose code { font-size: 0.9em; background: var(--tint); padding: 0.1em 0.3em; border-radius: 2px; }
+.prose img { max-width: 100%; height: auto; }
+
+html[lang="en"] body { line-height: 1.7; }
+
+/* ---------- フッター ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--tint);
+  font-size: 0.9375rem;
+}
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding-top: 2.25rem;
+  padding-bottom: 2.75rem;
+}
+.site-footer h2 {
+  font-size: 0.9375rem;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  border: 0;
+}
+.site-footer p { margin: 0 0 0.5em; }
+.footer-meta { margin-left: auto; text-align: right; }
+.email { letter-spacing: 0.02em; }
+.email-part { white-space: nowrap; }
+.note { color: var(--muted); font-size: 0.875rem; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.5rem; }
+.built { color: var(--muted); font-size: 0.8125rem; }
+
+/* ---------- やや狭い画面：年の目次を上に移す ---------- */
+
+@media (max-width: 80rem) {
+  .archive { display: block; }
+  .year-nav { position: static; max-height: none; margin-bottom: 2.5rem; }
+  .year-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.1rem;
+    padding: 0.9rem 1.1rem;
+    border-left: 0;
+    background: var(--tint);
+  }
+}
+
+/* ---------- スマートフォンなど幅の狭い画面：縦に1列 ---------- */
+
+@media (max-width: 44rem) {
+  .site-header .wrap { padding-top: 1.25rem; padding-bottom: 0.75rem; }
+  .site-title { font-size: 1.5rem; }
+  .site-society { font-size: 0.9375rem; }
+  .site-nav ul { gap: 0.1rem 1rem; font-size: 0.875rem; }
+  .site-nav a { padding-top: 0.45rem; padding-bottom: 0.45rem; }
+
+  main { padding-top: 2.25rem; padding-bottom: 3.5rem; }
+  h1 { font-size: 1.3125rem; }
+  .hero-inner { padding-top: 2rem; padding-bottom: 2.25rem; }
+  .hero-lead { font-size: 1.1875rem; line-height: 1.75; }
+    .hero-links { margin-top: 1.25rem; }
+  .button { padding: 0.5rem 1rem; font-size: 0.875rem; }
+  /* 狭い画面では、カードは左の線と薄い背景だけにして、日付が1行に収まる幅を確保する */
+  .home-upcoming .event {
+    padding: 1rem 0.5rem 1rem 0.9rem;
+    border-width: 0 0 0 4px;
+    background: var(--tint);
+    box-shadow: none;
+  }
+  .home-upcoming .event-date { font-size: 0.875rem; }
+  .page .prose blockquote { padding: 0.9rem 1rem; font-size: 1rem; line-height: 1.9; }
+  .prose .note, .site-footer .note { display: block; }
+  h2 { font-size: 1.1875rem; margin-top: 3rem; }
+
+  .event {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.35rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+  .event-date { color: var(--accent); padding-top: 0; }
+  .date-text { color: inherit; }
+  .event-time { display: inline; margin-left: 0.75em; }
+
+  .year-nav a { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+
+  .footer-meta { margin-left: 0; text-align: left; }
+  .footer-links { justify-content: flex-start; }
+}
+
+/* ---------- 印刷 ---------- */
+
+@media print {
+  .site-nav, .skip, .year-nav, .more, .hero-links, .section-more { display: none; }
+  .site-header { border-top: 0; }
+  .site-footer { background: none; }
+  .archive { display: block; }
+  body { display: block; min-height: 0; }
+  a { color: inherit; text-decoration: none; }
+  .event { break-inside: avoid; }
+  .badge { background: none; color: inherit; border: 1px solid; }
+}

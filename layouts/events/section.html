@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{- /* 過去の開催を年ごとにまとめる（新しい年が上、年の中も新しい順） */ -}}
+{{- $years := slice -}}
+{{- $upcomingCount := 0 -}}
+{{- range .RegularPages.GroupByDate "2006" -}}
+  {{- $past := slice -}}
+  {{- range .Pages.ByDate.Reverse -}}
+    {{- if eq (partial "event-status.html" .) "past" -}}
+      {{- $past = $past | append . -}}
+    {{- else -}}
+      {{- $upcomingCount = add $upcomingCount 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $past }}{{ $years = $years | append (dict "year" .Key "pages" $past) }}{{ end -}}
+{{- end }}
+
+<h1 class="page-title">{{ .Title }}</h1>
+{{ .Content }}
+
+{{- if $years }}
+<div class="archive">
+<nav class="year-nav" aria-label="開催年">
+  <ul>
+    {{- range $years }}
+    <li><a href="#y{{ .year }}">{{ .year }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+<div class="archive-body">
+{{- range $years }}
+<section class="year">
+  <h2 id="y{{ .year }}">{{ .year }}年</h2>
+  <ol class="events">
+    {{- range .pages }}
+    {{ partial "event.html" . }}
+    {{- end }}
+  </ol>
+</section>
+{{- end }}
+</div>
+</div>
+{{- else }}
+<p class="empty">過去の開催はまだありません．</p>
+{{- end }}
+{{ end }}

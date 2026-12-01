@@ -1,0 +1,53 @@
+{{- /*
+  イベントの状態を返す： "upcoming"（開催予定） / "ongoing"（開催中） / "past"（終了）
+
+  ・判定は日本時間の「日付」で行う（GitHub Actions は UTC で動くため、UTC に 9 時間足して日本の日付を作る）。
+  ・最終日（end_date、なければ date）が今日以降なら開催予定。翌日になると過去の開催に移る。
+  ・書き間違いは、ここでファイル名つきのエラーにして公開を止める（公開中のサイトは前のまま残る）。
+*/ -}}
+{{- $file := "" }}{{ with .File }}{{ $file = .Path }}{{ end -}}
+{{- if .Date.IsZero -}}
+  {{- errorf "【イベントの書き方の誤り】content/%s に date（開催日）がありません。例： date: 2027-03-05" $file -}}
+{{- end -}}
+{{- if not .Title -}}
+  {{- errorf "【イベントの書き方の誤り】content/%s に title（タイトル）がありません。" $file -}}
+{{- end -}}
+{{- if not .Params.kind -}}
+  {{- errorf "【イベントの書き方の誤り】content/%s に kind（種類）がありません。例： kind: \"セミナー\"" $file -}}
+{{- end -}}
+{{- with site.Params.kinds -}}
+  {{- if not (in . $.Params.kind) -}}
+    {{- errorf "【イベントの書き方の誤り】content/%s の kind（%v）は %s のどれかにしてください。" $file $.Params.kind (delimit . " ／ ") -}}
+  {{- end -}}
+{{- end -}}
+{{- range slice "venue" "talk" "speaker" "note" -}}
+  {{- $v := printf "%v" (index $.Params . | default "") -}}
+  {{- if or (strings.Contains $v "○") (in (slice "講演題目" "講演者名（所属）" "補足を1行で") $v) -}}
+    {{- errorf "【イベントの書き方の誤り】content/%s の %s がひな形の例（%s）のままです。書き換えるか、行頭に # を付けてください。" $file . $v -}}
+  {{- end -}}
+{{- end -}}
+{{- $today := (now.UTC.Add (time.Duration "hour" 9)).Format "2006-01-02" -}}
+{{- /* 確認用：環境変数 HUGO_PARAMS_TODAY=2027-03-10 のように指定すると、その日を「今日」としてビルドできる */ -}}
+{{- with site.Params.today }}{{ $today = string . }}{{ end -}}
+{{- $start := .Date.Format "2006-01-02" -}}
+{{- $end := $start -}}
+{{- with .Params.end_date -}}
+  {{- $r := try (time.AsTime .) -}}
+  {{- if $r.Err -}}
+    {{- errorf "【イベントの書き方の誤り】content/%s の end_date（%v）を日付として読めません。例： end_date: 2027-03-08" $file . -}}
+  {{- else -}}
+    {{- $end = $r.Value.Format "2006-01-02" -}}
+    {{- if gt ($r.Value.Sub $.Date).Hours 744.0 -}}
+      {{- errorf "【イベントの書き方の誤り】content/%s の date（%s）から end_date（%s）までが31日を超えています。ひな形の end_date が残っていませんか。" $file $start $end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if lt $end $start -}}
+  {{- errorf "【イベントの書き方の誤り】content/%s の end_date（%s）が date（%s）より前になっています。" $file $end $start -}}
+{{- end -}}
+{{- $status := "past" -}}
+{{- if ge $end $today -}}
+  {{- $status = "upcoming" -}}
+  {{- if le $start $today }}{{ $status = "ongoing" }}{{ end -}}
+{{- end -}}
+{{- return $status -}}

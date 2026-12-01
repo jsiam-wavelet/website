@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article>
+  <h1 class="page-title">ページが見つかりません</h1>
+  <div class="prose">
+    <p>お探しのページは，移動または削除された可能性があります．</p>
+    <p><a href="{{ site.Home.RelPermalink }}">トップページ</a>または<a href="{{ "events/" | relURL }}">過去の開催</a>からお探しください．</p>
+  </div>
+</article>
+{{ end }}

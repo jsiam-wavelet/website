@@ -1,0 +1,18 @@
+{{- /*
+  問い合わせ先の表示。内容は hugo.toml の [params.contact] から取る。
+  フッターと、本文中の {{< contact >}} の両方がこれを使うので、文面は必ず同じになる。
+  呼び出し方： partial "contact.html" (dict "lang" "ja")  ／ 英語は "en"
+*/ -}}
+{{- with site.Params.contact -}}
+{{- /* メールアドレスは途中で改行せず、折り返すなら [AT] の後だけにする */ -}}
+{{- $parts := split .email "[AT]" -}}
+{{- $mail := .email -}}
+{{- if eq (len $parts) 2 }}{{ $mail = printf `<span class="email-part">%s[AT]</span><wbr><span class="email-part">%s</span>` (index $parts 0) (index $parts 1) | safeHTML }}{{ end -}}
+{{- if eq $.lang "en" -}}
+<p>For membership and other inquiries, please email:</p>
+<p>{{ .nameEn }} ({{ .affiliationEn }})<br><span class="email">{{ $mail }}</span> <span class="note">(Please replace [AT] with @.)</span></p>
+{{- else -}}
+<p>入会のご希望やお問い合わせは，下記までメールでご連絡ください．</p>
+<p>{{ .name }}（{{ .affiliation }}）<br><span class="email">{{ $mail }}</span> <span class="note">（[AT] を @ に換えてください）</span></p>
+{{- end -}}
+{{- end -}}

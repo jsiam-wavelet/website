@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+{{- $en := eq .Params.lang "en" }}
+{{- $inPast := eq .Section "events" }}
+{{- $css := "css/style.css" }}
+{{- $ver := substr (md5 (readFile (printf "static/%s" $css))) 0 8 }}
+{{- /* ブラウザのタブや検索結果に出る題名と説明文 */ -}}
+{{- $is404 := eq .Kind "404" }}
+{{- $siteName := printf "%s %s" site.Params.society site.Title }}
+{{- if $en }}{{ $siteName = printf "%s, JSIAM" site.Params.titleEn }}{{ end }}
+{{- $pageTitle := .Title }}
+{{- $desc := .Description | default site.Params.description }}
+{{- if $is404 }}{{ $pageTitle = "ページが見つかりません" }}{{ end }}
+{{- $fullTitle := $siteName }}
+{{- if not .IsHome }}{{ $fullTitle = printf "%s | %s" $pageTitle $siteName }}{{ end }}
+<html lang="{{ if $en }}en{{ else }}ja{{ end }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $fullTitle }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="format-detection" content="telephone=no">
+{{- if $is404 }}
+<meta name="robots" content="noindex">
+{{- else }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ $siteName }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ $siteName }}{{ else }}{{ $pageTitle }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- end }}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ $css | relURL }}?v={{ $ver }}">
+</head>
+<body>
+<a class="skip" href="#main">{{ if $en }}Skip to content{{ else }}本文へ移動{{ end }}</a>
+
+<header class="site-header">
+  <div class="wrap">
+    {{- /* トップページでは、ここの名称がページの大見出し（h1）を兼ねる */}}
+    {{ if .IsHome }}<h1 class="site-heading">{{ else }}<p class="site-heading">{{ end }}
+      <a class="site-name" href="{{ site.Home.RelPermalink }}">
+        <span class="site-society">{{ if $en }}{{ site.Params.societyEn }}{{ else }}{{ site.Params.society }}{{ end }}</span>
+        <span class="site-title">{{ if $en }}{{ site.Params.titleEn }}{{ else }}{{ site.Title }}{{ end }}</span>
+      </a>
+    {{ if .IsHome }}</h1>{{ else }}</p>{{ end }}
+    <nav class="site-nav" aria-label="{{ if $en }}Site{{ else }}サイト内{{ end }}">
+      <ul>
+        {{- if $en }}
+        {{- /* 英語ページ：日本語のページへ移ることが分かるよう、行き先は「日本語」の1つにまとめる */}}
+        <li><a href="{{ site.Home.RelPermalink }}" lang="ja" hreflang="ja">日本語</a></li>
+        <li><a href="{{ "en/" | relURL }}" hreflang="en" aria-current="page">English</a></li>
+        {{- else }}
+        <li><a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>トップ</a></li>
+        <li><a href="{{ "events/" | relURL }}"{{ if $inPast }} aria-current="page"{{ end }}>過去の開催</a></li>
+        <li><a href="{{ "about/" | relURL }}"{{ if eq .RelPermalink ("about/" | relURL) }} aria-current="page"{{ end }}>研究部会について</a></li>
+        <li><a href="{{ "en/" | relURL }}" lang="en" hreflang="en">English</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+{{ block "hero" . }}{{ end }}
+<main id="main" class="wrap">
+{{ block "main" . }}{{ end }}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    {{- /* 本文の中に問い合わせ先（contact）を書いたページでは、フッターに同じものを繰り返さない */}}
+    {{- if not (.HasShortcode "contact") }}
+    <div class="footer-contact">
+      <h2>{{ if $en }}Contact{{ else }}問い合わせ先{{ end }}</h2>
+      {{ partial "contact.html" (dict "lang" (cond $en "en" "ja")) }}
+    </div>
+    {{- end }}
+    <div class="footer-meta">
+      <p class="footer-links">
+        <a href="{{ site.Params.societyURL }}">{{ if $en }}JSIAM{{ else }}{{ site.Params.society }}{{ end }}</a>
+        <a href="https://jsiam.org/gp/gp_outline/"{{ if $en }} hreflang="ja"{{ end }}>{{ if $en }}JSIAM activity groups (in Japanese){{ else }}研究部会一覧{{ end }}</a>
+      </p>
+      {{- /* 毎日の再ビルドが動いていれば、ここは常に今日か昨日の日付になる */}}
+      {{- $built := now.UTC.Add (time.Duration "hour" 9) }}
+      <p class="built">{{ if $en }}Page generated on {{ $built.Format "2006-01-02" }}{{ else }}ページ生成日：{{ $built.Format "2006年1月2日" }}{{ end }}</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

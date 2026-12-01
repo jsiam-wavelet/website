@@ -1,0 +1,50 @@
+# ウェーブレット研究部会サイトの設定ファイル
+# ふだんの更新（イベントの追加）でこのファイルを触る必要はありません。
+# 問い合わせ先が変わったときだけ、下の [params.contact] を書き換えてください。
+
+baseURL = "https://wavelet.ee.kanagawa-u.ac.jp/"
+title = "ウェーブレット研究部会"
+locale = "ja"
+defaultContentLanguage = "ja"
+hasCJKLanguage = true
+
+# 日付は日本時間で扱う
+timeZone = "Asia/Tokyo"
+
+# 開催日が未来のイベント（＝開催予定）もページを作る。消さないこと。
+buildFuture = true
+
+# 検索エンジン向けの robots.txt を作る
+enableRobotsTXT = true
+
+# HTML に Hugo のバージョンを書き込まない
+disableHugoGeneratorInject = true
+
+# 使わない機能（タグ、RSS）は作らない
+disableKinds = ["taxonomy", "term", "rss"]
+
+# Mac が自動で作る隠しファイルを、content フォルダの中では無視する
+ignoreFiles = ['\.DS_Store$']
+
+[params]
+  society = "日本応用数理学会"
+  societyURL = "https://jsiam.org/"
+  societyEn = "The Japan Society for Industrial and Applied Mathematics"
+  titleEn = "Activity Group on Wavelet Analysis"
+  description = "日本応用数理学会 ウェーブレット研究部会のウェブサイトです．セミナー，研究集会，学会でのオーガナイズドセッションの開催情報をお知らせします．"
+
+  # イベントの kind（種類）に書ける言葉。これ以外を書くと、公開の前にエラーで知らせます。
+  kinds = ["セミナー", "研究集会", "学会セッション"]
+
+  # 問い合わせ先（全ページの下部と「研究部会について」に表示されます）
+  # メールアドレスは迷惑メール対策のため @ を [AT] と書いています。
+  [params.contact]
+    name = "守本 晃"
+    affiliation = "大阪教育大学"
+    nameEn = "Akira Morimoto"
+    affiliationEn = "Osaka Kyoiku University"
+    email = "morimoto[AT]cc.osaka-kyoiku.ac.jp"
+
+[markup.goldmark.renderer]
+  # 本文（Markdown）で改行したところを、そのまま改行として表示する
+  hardWraps = true
