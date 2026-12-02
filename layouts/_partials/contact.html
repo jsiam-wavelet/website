@@ -9,10 +9,10 @@
 {{- $mail := .email -}}
 {{- if eq (len $parts) 2 }}{{ $mail = printf `<span class="email-part">%s[AT]</span><wbr><span class="email-part">%s</span>` (index $parts 0) (index $parts 1) | safeHTML }}{{ end -}}
 {{- if eq $.lang "en" -}}
-<p>For membership and other inquiries, please email:</p>
+<p>For membership, subscription to the mailing list, and other inquiries, please email:</p>
 <p>{{ .nameEn }} ({{ .affiliationEn }})<br><span class="email">{{ $mail }}</span> <span class="note">(Please replace [AT] with @.)</span></p>
 {{- else -}}
-<p>入会のご希望やお問い合わせは，下記までメールでご連絡ください．</p>
+<p>入会やメーリングリストへの登録のご希望，お問い合わせは，下記までメールでご連絡ください．</p>
 <p>{{ .name }}（{{ .affiliation }}）<br><span class="email">{{ $mail }}</span> <span class="note">（[AT] を @ に換えてください）</span></p>
 {{- end -}}
 {{- end -}}

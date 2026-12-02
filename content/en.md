@@ -10,6 +10,13 @@ lang: en
 
 The group holds seminars and workshops and organizes sessions at JSIAM meetings. Event announcements are available in Japanese only: see the [home page](../) for upcoming events and the [archive](../events/) for past events.
 
+## Activities
+
+- Organized sessions at the JSIAM Annual Meeting
+- Sessions at the JSIAM Joint Meeting of Activity Groups
+- Workshops (Nara Wavelet Workshop, Tsukuba Wavelet Workshop, RIMS workshops, etc.)
+- Seminars of the activity group
+
 ## Organization
 
 ### Advisor
@@ -26,6 +33,10 @@ The group holds seminars and workshops and organizes sessions at JSIAM meetings.
 - Keiko Fujita (University of Toyama)
 - Tamotsu Kinoshita (University of Tsukuba)
 - Toshio Suzuki (Kokushikan University)
+
+## Mailing List
+
+The group's mailing list delivers announcements of seminars and workshops and calls for presentations at JSIAM meetings. Anyone can subscribe free of charge. If you would like to subscribe, please contact us at the address below.
 
 ## Contact
 

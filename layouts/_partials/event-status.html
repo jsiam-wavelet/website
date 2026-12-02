@@ -20,6 +20,11 @@
     {{- errorf "【イベントの書き方の誤り】content/%s の kind（%v）は %s のどれかにしてください。" $file $.Params.kind (delimit . " ／ ") -}}
   {{- end -}}
 {{- end -}}
+{{- with $.Params.format -}}
+  {{- if not (in site.Params.formats .) -}}
+    {{- errorf "【イベントの書き方の誤り】content/%s の format（%v）は %s のどれかにしてください。" $file . (delimit site.Params.formats " ／ ") -}}
+  {{- end -}}
+{{- end -}}
 {{- range slice "venue" "talk" "speaker" "note" -}}
   {{- $v := printf "%v" (index $.Params . | default "") -}}
   {{- if or (strings.Contains $v "○") (in (slice "講演題目" "講演者名（所属）" "補足を1行で") $v) -}}

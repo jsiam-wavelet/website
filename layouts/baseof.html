@@ -80,9 +80,6 @@
         <a href="{{ site.Params.societyURL }}">{{ if $en }}JSIAM{{ else }}{{ site.Params.society }}{{ end }}</a>
         <a href="https://jsiam.org/gp/gp_outline/"{{ if $en }} hreflang="ja"{{ end }}>{{ if $en }}JSIAM activity groups (in Japanese){{ else }}研究部会一覧{{ end }}</a>
       </p>
-      {{- /* 毎日の再ビルドが動いていれば、ここは常に今日か昨日の日付になる */}}
-      {{- $built := now.UTC.Add (time.Duration "hour" 9) }}
-      <p class="built">{{ if $en }}Page generated on {{ $built.Format "2006-01-02" }}{{ else }}ページ生成日：{{ $built.Format "2006年1月2日" }}{{ end }}</p>
     </div>
   </div>
 </footer>
