@@ -26,4 +26,4 @@ link: "https://jsiam.org/jsiam_archive/past_meetings/annual2024/"
 - ◎ジャイロ群上で定義される関数の性質
   ○橋本 紘史（新潟大学）
 
-掲載元：[日本応用数理学会年会プログラム（PDF）](https://jsiam.org/files/2023/09/JSIAM2024_Program_240911.pdf)
+[日本応用数理学会年会プログラム（PDF）](https://jsiam.org/files/2023/09/JSIAM2024_Program_240911.pdf)

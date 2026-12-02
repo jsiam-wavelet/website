@@ -1,0 +1,5 @@
+{{- /* 本文（Markdown）のリンク。「/files/…」のように / で始まるアドレスは、サイトの置き場所に合わせて補う */ -}}
+{{- $u := .Destination -}}
+{{- if and (hasPrefix $u "/") (not (hasPrefix $u "//")) }}{{ $u = relURL (strings.TrimPrefix "/" $u) }}{{ end -}}
+<a href="{{ $u }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

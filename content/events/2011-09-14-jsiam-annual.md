@@ -31,4 +31,4 @@ link: "https://jsiam.org/jsiam_archive/past_meetings/annual2011/"
 - 【特別講演(40分)】40Hz聴性定常反応の加算法と離散定常ウェーブレット解析
   ○井川 信子（流通経済大学），守本 晃（大阪教育大学），芦野 隆一（大阪教育大学）
 
-掲載元：[日本応用数理学会年会プログラム（PDF）](https://jsiam.org/jsiam_archive/past_meetings/annual2011/JSIAM2011program.pdf)
+[日本応用数理学会年会プログラム（PDF）](https://jsiam.org/jsiam_archive/past_meetings/annual2011/JSIAM2011program.pdf)

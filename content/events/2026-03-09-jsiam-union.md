@@ -19,4 +19,4 @@ link: "https://jsiam.org/jsiam_archive/past_presentations/union2026"
 - ジャイレータ変換によるPaley-Wiener型の定理
   ○鈴木 俊夫（神奈川大学）, 香川 智修（大阪電気通信大学）
 
-掲載元：[日本応用数理学会研究部会連合発表会プログラム](https://conference.wdc-jp.com/jsiam/union/2026/program/program_flash.html)
+[日本応用数理学会研究部会連合発表会プログラム](https://conference.wdc-jp.com/jsiam/union/2026/program/program_flash.html)

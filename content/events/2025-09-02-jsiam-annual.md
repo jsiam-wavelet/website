@@ -24,4 +24,4 @@ link: "https://jsiam.org/jsiam_archive/past_meetings/annual2025/"
 - 重み付き正則化項を用いたShearletシステム上でのリングアーティファクト除去について
   ○藤井 克哉（畿央大学）, 鈴木 俊夫（神奈川大学）, 藤ノ木 健介（神奈川大学）
 
-掲載元：[日本応用数理学会年会プログラム（PDF）](https://jsiam.org/files/2025/09/JSIAM2025_program_20250906.pdf)
+[日本応用数理学会年会プログラム（PDF）](https://jsiam.org/files/2025/09/JSIAM2025_program_20250906.pdf)

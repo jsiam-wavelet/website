@@ -28,4 +28,4 @@ link: "/files/Tsukuba-wavelet-seminar2023.pdf"
 - 11:00〜11:50　有理関数の Arctangent について
   萬代 武史（大阪電気通信大学）
 
-掲載元：旧サイトに添付されていた案内（PDF）
+[プログラム（PDF）](/files/Tsukuba-wavelet-seminar2023.pdf)

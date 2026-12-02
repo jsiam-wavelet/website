@@ -36,4 +36,4 @@ link: "https://www.nara-wu.ac.jp/math/personal/moritoh/3rd_nara-wavelet.htm"
 - 13:40〜14:30　Characterization of Low-pass Filters for Multiresolution Analyses with Dilation Factor 3
   木下 保（筑波大学）
 
-掲載元：[研究集会ページ（奈良女子大学）](https://www.nara-wu.ac.jp/math/personal/moritoh/3rd_nara-wavelet.htm)
+[研究集会ページ（奈良女子大学）](https://www.nara-wu.ac.jp/math/personal/moritoh/3rd_nara-wavelet.htm)

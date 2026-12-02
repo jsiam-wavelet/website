@@ -31,4 +31,4 @@ link: "https://jsiam.org/jsiam_archive/past_meetings/annual2013/"
 - 【特別講演60分】グラフ・ネットワーク上でのウェーブレット変換及びウェーブレット・パケット変換について
   ○斎藤 直樹, イーリオン ジェフ
 
-掲載元：[日本応用数理学会年会プログラム](https://jsiam.org/jsiam_archive/past_meetings/annual2013/program/index.html)
+[日本応用数理学会年会プログラム](https://jsiam.org/jsiam_archive/past_meetings/annual2013/program/index.html)

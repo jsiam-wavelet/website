@@ -20,4 +20,4 @@ link: "https://jsiam.org/jsiam_archive/past_presentations/union2025"
 - 緩増加超関数を初期値にもつHermite熱方程式の解の漸近展開
   ○香川 智修（大阪電気通信大学共通教育機構数理科学教育研究センター）
 
-掲載元：[日本応用数理学会研究部会連合発表会プログラム](https://conference.wdc-jp.com/jsiam/union/2025/program/program_flash.html)
+[日本応用数理学会研究部会連合発表会プログラム](https://conference.wdc-jp.com/jsiam/union/2025/program/program_flash.html)

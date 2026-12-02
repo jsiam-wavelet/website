@@ -28,4 +28,4 @@ link: "http://chaosken.amp.i.kyoto-u.ac.jp/jsiam2014spring/index.html"
 - 連続マルチウェーブレット変換の相関関数を用いた画像分離法
   ○守本晃(大阪教育大学)，芦野隆一(大阪教育大学)，萬代武史(大阪電気通信大学)
 
-掲載元：[日本応用数理学会研究部会連合発表会プログラム](http://chaosken.amp.i.kyoto-u.ac.jp/jsiam2014spring/program.html)
+[日本応用数理学会研究部会連合発表会プログラム](http://chaosken.amp.i.kyoto-u.ac.jp/jsiam2014spring/program.html)

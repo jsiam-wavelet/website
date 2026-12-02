@@ -30,4 +30,4 @@ link: "https://union2016.jsiam.org/"
 - Gelfand-Shilov 空間における連続ウェーブレット変換について
   福田 尚広 (松江高専), ○木下 保 (筑波大学), 芳野 和久 (筑波大学)
 
-掲載元：[日本応用数理学会研究部会連合発表会プログラム](https://union2016.jsiam.org/program)
+[日本応用数理学会研究部会連合発表会プログラム](https://union2016.jsiam.org/program)

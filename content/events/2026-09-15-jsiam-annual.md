@@ -26,4 +26,4 @@ link: "https://jsiam.org/jsiam_archive/past_meetings/annual2026/"
 - 線形正準変換によるPaley-Wiener型の定理
   ○鈴木 俊夫(国士舘大学), 香川 智修(大阪電気通信大学)
 
-掲載元：[日本応用数理学会年会プログラム（PDF）](https://jsiam.org/files/2025/10/2026JSIAMプログラム全体版_R4.pdf)
+[日本応用数理学会年会プログラム（PDF）](https://jsiam.org/files/2025/10/2026JSIAMプログラム全体版_R4.pdf)

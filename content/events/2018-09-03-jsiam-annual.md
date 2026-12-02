@@ -24,4 +24,4 @@ link: "https://annual2018.jsiam.org/"
 - 両側四元数フーリエ変換と右側四元数フーリエ変換に関するいくつかの注意
   ○芦野 隆一 (大阪教育大学)
 
-掲載元：[日本応用数理学会年会プログラム](https://annual2018.jsiam.org/program)
+[日本応用数理学会年会プログラム](https://annual2018.jsiam.org/program)

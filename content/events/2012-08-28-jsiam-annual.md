@@ -26,4 +26,4 @@ link: "https://jsiam.org/jsiam_archive/past_meetings/annual2012/"
 - 【OS特別講演】ブラインド信号源分離を用いたノイズに埋もれた信号の抽出と位置の特定
   ○佐々木文夫(東京理科大学), 箭内恵美(東京理科大学), 田中治(東京理科大学), 安岡正人(東京理科大学)
 
-掲載元：[日本応用数理学会年会プログラム](https://jsiam.org/jsiam_archive/past_meetings/annual2012/ksh/program.html)
+[日本応用数理学会年会プログラム](https://jsiam.org/jsiam_archive/past_meetings/annual2012/ksh/program.html)

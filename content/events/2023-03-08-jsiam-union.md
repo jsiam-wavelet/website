@@ -16,4 +16,4 @@ link: "https://jsiam.org/jsiam_archive/past_presentations/union2023"
 - ジャイレーター変換の性質とその超関数への拡張 【40分講演】
   ○鈴木 俊夫（東京理科大学）, 香川 智修（公立諏訪東京理科大学）
 
-掲載元：[日本応用数理学会研究部会連合発表会プログラム](https://conference.wdc-jp.com/jsiam/union/2023/program/program_flash.html)
+[日本応用数理学会研究部会連合発表会プログラム](https://conference.wdc-jp.com/jsiam/union/2023/program/program_flash.html)

@@ -31,4 +31,4 @@ link: "https://dcm.ffclrp.usp.br/isaac/"
 - On characterization of the Gabor wavelet transform of analytic functionals
   Keiko Fujita
 
-掲載元：[ISAAC Congressプログラム（PDF）](https://dcm.ffclrp.usp.br/isaac/ISAACProgrammeFinal.pdf)
+[ISAAC Congressプログラム（PDF）](https://dcm.ffclrp.usp.br/isaac/ISAACProgrammeFinal.pdf)

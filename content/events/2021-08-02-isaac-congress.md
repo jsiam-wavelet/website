@@ -43,4 +43,4 @@ link: "https://cage.ugent.be/isaac2021/"
 - Density operator formulation in coherent states basis for quantum systems: physical and mathematical aspects
   Isiaka Aremua (Université de Lomé, Togo, Togo); Joint work with M.N.Hounkonnou, K.Sodoga, E.Baloitcha
 
-掲載元：[ISAAC Congressプログラム（PDF）](https://cage.ugent.be/isaac2021/Program_Online_viewing.pdf)
+[ISAAC Congressプログラム（PDF）](https://cage.ugent.be/isaac2021/Program_Online_viewing.pdf)

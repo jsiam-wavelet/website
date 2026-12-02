@@ -28,4 +28,4 @@ link: "https://www.nara-wu.ac.jp/math/personal/moritoh/2nd_nara-wavelet.htm"
 - 11:00〜11:50　Convergence of wavelet expansions
   木下 保（筑波大学）
 
-掲載元：[研究集会ページ（奈良女子大学）](https://www.nara-wu.ac.jp/math/personal/moritoh/2nd_nara-wavelet.htm)
+[研究集会ページ（奈良女子大学）](https://www.nara-wu.ac.jp/math/personal/moritoh/2nd_nara-wavelet.htm)

@@ -26,4 +26,4 @@ link: "https://annual2016.jsiam.org/"
 - [40分講演]◎非分離型半重複双直交ウェーブレット分解
   ○藤ノ木 健介 (東海大学), 芦澤 恵太 (舞鶴工業高等専門学校)
 
-掲載元：[日本応用数理学会年会プログラム](https://annual2016.jsiam.org/program)
+[日本応用数理学会年会プログラム](https://annual2016.jsiam.org/program)

@@ -32,4 +32,4 @@ link: "https://www.nara-wu.ac.jp/math/personal/moritoh/nara-wavelet.htm"
 - 11:30〜12:20　ウェーブレット解析と微分方程式
   木下保（筑波大学）
 
-掲載元：[研究集会ページ（奈良女子大学）](https://www.nara-wu.ac.jp/math/personal/moritoh/nara-wavelet.htm)
+[研究集会ページ（奈良女子大学）](https://www.nara-wu.ac.jp/math/personal/moritoh/nara-wavelet.htm)
