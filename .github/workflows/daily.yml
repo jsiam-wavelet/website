@@ -30,25 +30,52 @@ jobs:
     steps:
       - name: 「サイトを公開」を実行し、終わるまで待つ（失敗していたらこの実行も失敗にする）
         # こうしておくと、夜間の公開が失敗したときに「毎日の再ビルド」に赤い×が付き、気づける。
-        timeout-minutes: 20
+        # GitHub 側の一時的な不調で「依頼した実行が見つからない」と誤って失敗にならないよう、
+        # 実行は「依頼した時刻より後に作られたもの」で探し、問い合わせの失敗は数回やり直す。
+        timeout-minutes: 30
         run: |
-          list() { gh run list --repo "${GITHUB_REPOSITORY}" --workflow deploy.yml --event workflow_dispatch --limit 5 --json databaseId --jq "$1"; }
-          # 依頼する前の、いちばん新しい実行の番号を控える（なければ 0）
-          before=$(list '.[0].databaseId // 0')
-          gh workflow run deploy.yml --repo "${GITHUB_REPOSITORY}" --ref "${GITHUB_REF_NAME}"
-          # それより新しい番号の実行が一覧に現れるまで待つ（15秒おきに最大20回＝5分）
+          repo="${GITHUB_REPOSITORY}"
+          # 依頼する時刻を控える（時計のずれに備えて1分前にしておく）
+          since=$(date -u -d '-1 minute' +%Y-%m-%dT%H:%M:%SZ)
+
+          # 実行を依頼する（失敗したら30秒おいて、最大3回）
+          ok=""
+          for i in 1 2 3; do
+            if gh workflow run deploy.yml --repo "${repo}" --ref "${GITHUB_REF_NAME}"; then ok=1; break; fi
+            sleep 30
+          done
+          if [ -z "${ok}" ]; then
+            echo "::error::「サイトを公開」の実行を依頼できませんでした。"
+            exit 1
+          fi
+
+          # 控えた時刻より後に作られた実行が一覧に現れるまで待つ（15秒おきに最大40回＝10分）
           run_id=""
-          for i in $(seq 1 20); do
+          for i in $(seq 1 40); do
             sleep 15
-            run_id=$(list "[.[].databaseId | select(. > ${before})] | min // empty")
+            run_id=$(gh run list --repo "${repo}" --workflow deploy.yml --event workflow_dispatch --limit 10 \
+                       --json databaseId,createdAt \
+                       --jq "[.[] | select(.createdAt >= \"${since}\") | .databaseId] | min // empty" 2>/dev/null) || run_id=""
             if [ -n "${run_id}" ]; then break; fi
           done
           if [ -z "${run_id}" ]; then
-            echo "::error::依頼した「サイトを公開」の実行が5分たっても見つかりません。"
+            echo "::error::依頼した「サイトを公開」の実行が10分たっても見つかりません。"
             exit 1
           fi
           echo "確認する実行: ${run_id}"
-          gh run watch "${run_id}" --repo "${GITHUB_REPOSITORY}" --exit-status
+
+          # 終わるまで待って結果を確かめる（問い合わせの一時的な失敗に備え、結果は最後にもう一度読む）
+          gh run watch "${run_id}" --repo "${repo}" > /dev/null 2>&1 || true
+          for i in $(seq 1 20); do
+            result=$(gh run view "${run_id}" --repo "${repo}" --json status,conclusion --jq '.status + " " + .conclusion' 2>/dev/null) || result=""
+            case "${result}" in
+              "completed success") echo "「サイトを公開」は成功しました。"; exit 0 ;;
+              completed*) echo "::error::「サイトを公開」が失敗しました（${result}）。その実行の記録を開いて原因を確かめてください。"; exit 1 ;;
+            esac
+            sleep 30
+          done
+          echo "::error::「サイトを公開」の結果を確かめられませんでした（最後の状態: ${result:-不明}）。"
+          exit 1
 
       - name: 定期実行が自動で止められないようにする
         # 60日ルールへの対策。公開が失敗した日も実行し、これ自体が失敗しても全体の結果には影響させない。
