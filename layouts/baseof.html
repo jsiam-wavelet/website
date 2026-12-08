@@ -24,7 +24,12 @@
 {{- else }}
 <link rel="canonical" href="{{ .Permalink }}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{{ $siteName }}">
+<meta property="og:site_name" content="{{ if $en }}{{ $siteName }}{{ else }}{{ site.Title }}{{ end }}">
+{{- if .IsHome }}
+{{- /* Google の検索結果で、アドレスの上に出る「サイト名」を指定する（指定しないと「神奈川大学」と出る） */}}
+{{- $ld := dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "alternateName" (slice $siteName "JSIAM Activity Group on Wavelet Analysis") "url" .Permalink }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end }}
 <meta property="og:title" content="{{ if .IsHome }}{{ $siteName }}{{ else }}{{ $pageTitle }}{{ end }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
