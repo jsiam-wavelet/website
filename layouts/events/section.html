@@ -1,3 +1,5 @@
+{{ define "hero" }}{{ partial "page-head.html" . }}{{ end }}
+
 {{ define "main" }}
 {{- /* 過去の開催を年ごとにまとめる（新しい年が上、年の中も新しい順） */ -}}
 {{- $years := slice -}}
@@ -14,7 +16,6 @@
   {{- if $past }}{{ $years = $years | append (dict "year" .Key "pages" $past) }}{{ end -}}
 {{- end }}
 
-<h1 class="page-title">{{ .Title }}</h1>
 {{ .Content }}
 
 {{- if $years }}

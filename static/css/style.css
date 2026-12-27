@@ -221,6 +221,10 @@ p { margin: 0 0 1em; }
   letter-spacing: 0.03em;
   text-wrap: balance;          /* 最後の行に「す．」だけが残らないよう、各行の長さをそろえる */
 }
+/* 下のページの題名の帯：高さを抑える */
+.hero-page .hero-inner { padding-top: 2.1rem; padding-bottom: 2.1rem; }
+.hero-page .page-title { margin: 0; }
+.hero-page .page-title::before { display: none; }
 .hero-links {
   display: flex;
   flex-wrap: wrap;
@@ -301,7 +305,7 @@ p { margin: 0 0 1em; }
 .home-upcoming .event {
   padding: 1.4rem 1.5rem;
   border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
+  border-left: 4px solid var(--rule-soft);
   border-radius: 3px;
   background: var(--bg);
   box-shadow: 0 1px 2px rgba(20, 45, 80, 0.06);
@@ -587,6 +591,7 @@ html[lang="en"] body { line-height: 1.7; }
     mask-image: linear-gradient(to top, #000 15%, transparent 95%);
   }
   .hero-inner { padding-top: 1.4rem; padding-bottom: 1.6rem; }
+  .hero-page .hero-inner { padding-top: 1.35rem; padding-bottom: 1.35rem; }
   .hero-lead { font-size: 0.9375rem; line-height: 1.75; letter-spacing: 0; }
   .lead-name { display: none; }
   .hero-links { margin-top: 0.6rem; }
