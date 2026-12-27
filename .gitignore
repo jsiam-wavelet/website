@@ -1,0 +1,7 @@
+# Hugo が作るファイル（GitHub 上で毎回作り直されるので、保存しない）
+/public/
+/resources/
+.hugo_build.lock
+
+# Mac が自動で作るファイル
+.DS_Store
