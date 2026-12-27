@@ -216,14 +216,17 @@ p { margin: 0 0 1em; }
 .hero-lead {
   margin: 0;
   font-size: 1.375rem;
-  font-weight: 600;
+  color: #1b4a78;             /* 下のページの題名と同じ、細めの紺 */
+  font-weight: 500;
   line-height: 1.7;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   text-wrap: balance;          /* 最後の行に「す．」だけが残らないよう、各行の長さをそろえる */
 }
 /* 下のページの題名の帯：高さを抑える */
 .hero-page .hero-inner { padding-top: 2.1rem; padding-bottom: 2.1rem; }
-.hero-page .page-title { margin: 0; }
+/* 淡い背景に合わせて、細めの紺の文字にする（太さは上の研究部会名とそろえる） */
+.hero-page .page-title { margin: 0; color: #1b4a78; font-weight: 500; letter-spacing: 0.08em; }
+html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
 .hero-page .page-title::before { display: none; }
 .hero-links {
   display: flex;
@@ -592,6 +595,7 @@ html[lang="en"] body { line-height: 1.7; }
   }
   .hero-inner { padding-top: 1.4rem; padding-bottom: 1.6rem; }
   .hero-page .hero-inner { padding-top: 1.35rem; padding-bottom: 1.35rem; }
+  .hero-page .page-title { font-size: 1.25rem; letter-spacing: 0.06em; }
   .hero-lead { font-size: 0.9375rem; line-height: 1.75; letter-spacing: 0; }
   .lead-name { display: none; }
   .hero-links { margin-top: 0.6rem; }
@@ -634,6 +638,7 @@ html[lang="en"] body { line-height: 1.7; }
   .site-nav, .skip, .year-nav, .more, .hero-links, .section-more { display: none; }
   .site-header { border-top: 0; }
   .hero { background: none; }
+  .hero-lead, .hero-page .page-title { color: inherit; }
   .hero::before { display: none; }
   .site-footer { background: none; }
   .archive { display: block; }
