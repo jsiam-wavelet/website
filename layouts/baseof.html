@@ -86,7 +86,7 @@
     {{- end }}
     <div class="footer-meta">
       <p class="footer-links">
-        <a href="{{ site.Params.societyURL }}">{{ if $en }}JSIAM{{ else }}{{ site.Params.society }}{{ end }}</a>
+        <a href="{{ site.Params.societyURL }}{{ if $en }}en/{{ end }}">{{ if $en }}JSIAM{{ else }}{{ site.Params.society }}{{ end }}</a>
         <a href="https://jsiam.org/gp/gp_outline/"{{ if $en }} hreflang="ja"{{ end }}>{{ if $en }}JSIAM activity groups (in Japanese){{ else }}研究部会一覧{{ end }}</a>
       </p>
     </div>

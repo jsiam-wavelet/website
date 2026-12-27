@@ -6,16 +6,16 @@ lang: en
 
 ## Purpose
 
-> The Activity Group on Wavelet Analysis is an activity group of the [Japan Society for Industrial and Applied Mathematics (JSIAM)](https://jsiam.org/). It was established to promote research on the theory and applications of wavelets and to provide a forum for presenting research and exchanging information.
+> The Activity Group on Wavelet Analysis is part of the [Japan Society for Industrial and Applied Mathematics (JSIAM)](https://jsiam.org/en/). It was established to promote research on the theory and applications of wavelets and to provide a forum for presenting research and exchanging information.
 
 The group holds seminars and workshops and organizes sessions at JSIAM meetings. Event announcements are available in Japanese only: see the [home page](../) for upcoming events and the [archive](../events/) for past events.
 
 ## Activities
 
 - Organized sessions at the JSIAM Annual Meeting
-- Sessions at the JSIAM Joint Meeting of Activity Groups
+- Sessions at the Joint Meeting of JSIAM Activity Groups
 - Workshops (Nara Wavelet Workshop, Tsukuba Wavelet Workshop, RIMS workshops, etc.)
-- Seminars of the activity group
+- Seminars organized by the group
 
 ## Organization
 
