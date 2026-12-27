@@ -206,7 +206,7 @@ p { margin: 0 0 1em; }
   inset: 0 0 0 auto;
   width: 46%;
   background: url("../img/hero-tiles.svg") right center / 100% 100% no-repeat;
-  opacity: 0.75;
+  opacity: 1;                 /* 図の濃さ。下のページでは .hero-page::before で控えめにする */
 }
 .hero-inner {
   position: relative;
@@ -224,6 +224,7 @@ p { margin: 0 0 1em; }
   text-wrap: balance;          /* 最後の行に「す．」だけが残らないよう、各行の長さをそろえる */
 }
 /* 下のページの題名の帯：高さを抑える */
+.hero.hero-page::before { opacity: 0.6; }
 .hero-page .hero-inner { padding-top: 2.1rem; padding-bottom: 2.1rem; }
 /* 淡い背景に合わせて、細めの濃紺の文字にする（太さは上の研究部会名とそろえる） */
 .hero-page .page-title { margin: 0; color: var(--title); font-weight: 500; letter-spacing: 0.08em; }
@@ -554,8 +555,12 @@ html[lang="en"] body { line-height: 1.7; }
 
 /* ---------- やや狭い画面：年の目次を上に移す ---------- */
 
+/* 冒頭の文章と図が重なる幅では、図を薄くする */
+@media (max-width: 70rem) {
+  .hero::before { opacity: 0.36; }
+}
+
 @media (max-width: 80rem) {
-  .hero::before { opacity: 0.45; }   /* 文章と図が近づくので、図を薄くする */
   .archive { display: block; }
   .year-nav { position: static; max-height: none; margin-bottom: 2.5rem; }
   .year-nav ul {
@@ -590,7 +595,7 @@ html[lang="en"] body { line-height: 1.7; }
     inset: auto 0 0 0;
     width: 100%;
     height: 88%;
-    opacity: 0.8;
+    opacity: 1;
     -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 95%);
     mask-image: linear-gradient(to top, #000 15%, transparent 95%);
   }

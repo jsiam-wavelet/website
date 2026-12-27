@@ -41,6 +41,6 @@ for k, d in enumerate(rows):
             out.append(f'<rect x="{i*w + .75:.2f}" y="{k*rh + .75:.2f}" width="{w - 1.5:.2f}" height="{rh - 1.5:.2f}" opacity="{q:.2f}"/>')
 
 p = Path(__file__).resolve().parent.parent / "static/img/hero-tiles.svg"
-p.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="none" fill="#8db4d8">'
+p.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="none" fill="#76a5d0">'
              + "".join(out) + "</svg>\n", encoding="utf-8")
 print(p, p.stat().st_size, "バイト")
