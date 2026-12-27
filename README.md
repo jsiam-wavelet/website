@@ -264,6 +264,8 @@ layouts/                ページの型（HTMLのテンプレート）。外部�
 static/
   css/style.css         デザイン（手書きのCSS 1ファイル）
   files/                案内のPDFなど
+  img/title-band.svg    題名の下の帯
+  img/hero-tiles.svg    トップの冒頭の図（tools/make_hero_tiles.py で作る）
   CNAME                 独自ドメイン名
 archetypes/events.md    イベントのひな形
 .github/workflows/

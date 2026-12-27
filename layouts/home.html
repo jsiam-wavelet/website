@@ -2,7 +2,8 @@
 <section class="hero" aria-label="研究部会の紹介">
   <div class="wrap hero-inner">
     <p class="hero-lead">
-      {{- .Params.lead -}}
+      {{- with .Params.lead_name }}<span class="lead-name">{{ partial "nobr.html" . }}</span>{{ end -}}
+      {{- partial "nobr.html" .Params.lead -}}
     </p>
     <p class="hero-links">
       <a class="button" href="{{ "events/" | relURL }}">過去の開催</a>

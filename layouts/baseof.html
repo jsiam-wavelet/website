@@ -47,6 +47,10 @@
       <a class="site-name" href="{{ site.Home.RelPermalink }}">
         <span class="site-society">{{ if $en }}{{ site.Params.societyEn }}{{ else }}{{ site.Params.society }}{{ end }}</span>
         <span class="site-title">{{ if $en }}{{ site.Params.titleEn }}{{ else }}{{ site.Title }}{{ end }}</span>
+        <span class="site-band"></span>
+        {{- if not $en }}
+        <span class="site-en" lang="en">JSIAM {{ site.Params.titleEn }}</span>
+        {{- end }}
       </a>
     {{ if .IsHome }}</h1>{{ else }}</p>{{ end }}
     <nav class="site-nav" aria-label="{{ if $en }}Site{{ else }}サイト内{{ end }}">

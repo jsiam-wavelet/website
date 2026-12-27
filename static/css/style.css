@@ -10,6 +10,7 @@
   --muted: #5d6873;         /* 補足の文字 */
   --line: #dfe6ec;          /* 罫線 */
   --tint: #f4f8fb;          /* ごく薄い背景 */
+  --rule: #9fb0c0;          /* 見出しの下の線（細く、淡く） */
   --rule-soft: #5d86ad;     /* 設立趣旨の枠と小見出しの縦線（紺より少し薄い青） */
   --bg: #ffffff;
 
@@ -93,11 +94,11 @@ a:focus-visible, .skip:focus {
 .site-header .wrap {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem 2.5rem;
-  padding-top: 1.75rem;
-  padding-bottom: 1.1rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.35rem;
 }
 
 .site-heading { margin: 0; font: inherit; letter-spacing: 0; }
@@ -110,15 +111,31 @@ a:focus-visible, .skip:focus {
 }
 .site-society {
   display: block;
-  font-size: 1.125rem;
-  letter-spacing: 0.1em;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
   color: var(--muted);
 }
 .site-title {
   display: block;
-  font-size: 1.75rem;
-  font-weight: 550;          /* 太字にすると重く見えるので、やや細めにする */
-  letter-spacing: 0.1em;
+  font-size: 1.625rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+}
+/* 題名の下の帯：幅が半分ずつになる（ウェーブレットの2倍ずつのスケールにちなむ） */
+.site-band {
+  display: block;
+  height: 4px;
+  margin: 0.3rem 0 0.35rem;
+  background: url("../img/title-band.svg") left center / 100% 100% no-repeat;
+}
+.site-en {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 html[lang="en"] .site-society,
 html[lang="en"] .site-title { letter-spacing: 0.01em; }
@@ -165,18 +182,30 @@ h2 {
   letter-spacing: 0.04em;
   margin: 3.5rem 0 0.5rem;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--text);
+  border-bottom: 1px solid var(--rule);
 }
 
 p { margin: 0 0 1em; }
+
+/* 語の途中で改行しない（layouts/_partials/nobr.html が付ける印） */
+.nb { white-space: nowrap; }
 
 /* ---------- トップ：冒頭の帯 ---------- */
 
 .hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #edf3f9 0%, #f7fafc 70%, #ffffff 100%);
+  background: linear-gradient(180deg, #eaf2f9 0%, #f4f8fb 100%);
   border-bottom: 1px solid var(--line);
+}
+/* 右側の図：信号の離散ウェーブレット変換（tools/make_hero_tiles.py で作る） */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 46%;
+  background: url("../img/hero-tiles.svg") right center / 100% 100% no-repeat;
+  opacity: 0.75;
 }
 .hero-inner {
   position: relative;
@@ -184,21 +213,13 @@ p { margin: 0 0 1em; }
   padding-top: 3rem;
   padding-bottom: 3rem;
 }
-/* 文章の上に、アクセント色の短い線を引く */
-.hero-lead::before {
-  content: "";
-  display: block;
-  width: 3rem;
-  height: 3px;
-  margin-bottom: 1.25rem;
-  background: var(--accent);
-}
 .hero-lead {
   margin: 0;
   font-size: 1.375rem;
   font-weight: 600;
   line-height: 1.7;
   letter-spacing: 0.03em;
+  text-wrap: balance;          /* 最後の行に「す．」だけが残らないよう、各行の長さをそろえる */
 }
 .hero-links {
   display: flex;
@@ -222,6 +243,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- 研究部会について・English：見出しと箇条書きのまま、色を少し足す ---------- */
 
+.page-title { margin-bottom: 2.25rem; }
 .page-title::before {
   content: "";
   display: block;
@@ -245,12 +267,19 @@ p { margin: 0 0 1em; }
 }
 .page .prose blockquote p { margin: 0; }
 
+/* 組織：広い画面では、左に役職（### の見出し）、右に名前（すぐ下の箇条書き）を並べる */
+@media (min-width: 44.01rem) {
+  .page { --role-col: 14rem; }
+  html[lang="en"] .page { --role-col: 19rem; }
+  .page .prose h3 { float: left; clear: left; width: var(--role-col); margin: 0.25rem 0 0; font-size: 1rem; line-height: 1.4; }
+  .page .prose h3 + ul { margin: 0 0 1.4rem calc(var(--role-col) + 1rem); padding: 0; list-style: none; }
+}
+
 /* ---------- トップ：開催予定と最近の開催 ---------- */
 
 /* 開催形式（対面・オンラインなど）のラベルは、種類のラベルの横に少し間をあけて並べる */
 .kind + .kind { margin-left: 0.4em; }
-.kind-format { border-color: var(--line); color: var(--muted); background: var(--tint); }
-
+.kind-format { background: #f1f4f7; color: var(--muted); }
 
 .home-section h2 { margin-top: 0; }
 .home-section + .home-section { margin-top: 3.5rem; }
@@ -261,7 +290,7 @@ p { margin: 0 0 1em; }
   justify-content: space-between;
   gap: 0 1.5rem;
   margin-bottom: 0.5rem;
-  border-bottom: 2px solid var(--text);
+  border-bottom: 1px solid var(--rule);
 }
 .section-head h2 { margin: 0; padding-bottom: 0.5rem; border-bottom: 0; }
 .section-more { font-size: 0.9375rem; }
@@ -277,7 +306,11 @@ p { margin: 0 0 1em; }
   background: var(--bg);
   box-shadow: 0 1px 2px rgba(20, 45, 80, 0.06);
 }
-.home-upcoming .event-date { font-weight: 600; color: var(--accent); }
+/* 題名の左端を、下の「最近の開催」とそろえる（枠の線と余白の分だけ日付の列を狭める） */
+@media (min-width: 44.01rem) {
+  .home-upcoming .event { grid-template-columns: calc(var(--date-col) - 1.5rem - 4px) minmax(0, 1fr); }
+}
+.home-upcoming .event-date { font-weight: 600; }
 .home-upcoming .event-title { font-size: 1.1875rem; }
 
 .lead-note { color: var(--muted); margin: 0 0 2rem; }
@@ -328,9 +361,10 @@ p { margin: 0 0 1em; }
 .kind {
   display: inline-block;
   padding: 0 0.6em;
-  border: 1px solid #9ab4cd;   /* アクセント色を薄めた色 */
+  border: 1px solid transparent;
   border-radius: 2px;
-  color: var(--accent);
+  background: #e9eff5;          /* 題名（リンク）の青が目立つように、ラベルは灰青にする */
+  color: #45566a;
   font-size: 0.75rem;
   line-height: 1.7;
   letter-spacing: 0.05em;
@@ -379,9 +413,24 @@ p { margin: 0 0 1em; }
 .event-details summary {
   cursor: pointer;
   color: var(--muted);
-  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
   max-width: 100%;
+  list-style: none;            /* ブラウザの黒い三角を消し、下の細い矢印にする */
 }
+.event-details summary::-webkit-details-marker { display: none; }
+.event-details summary::before {
+  content: "";
+  flex: none;
+  width: 0.42em;
+  height: 0.42em;
+  margin-left: 0.1em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+.event-details[open] summary::before { transform: translateY(-0.12em) rotate(45deg); }
 /* 開いた中身は、設立趣旨の枠と同じ薄い青の背景と縦線で囲む（文字は黒のまま） */
 .event-details .prose {
   margin-top: 0.75rem;
@@ -477,8 +526,8 @@ html[lang="en"] body { line-height: 1.7; }
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 1.5rem 3rem;
-  padding-top: 2.25rem;
-  padding-bottom: 2.75rem;
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
 }
 .site-footer h2 {
   font-size: 0.9375rem;
@@ -488,6 +537,7 @@ html[lang="en"] body { line-height: 1.7; }
   border: 0;
 }
 .site-footer p { margin: 0 0 0.5em; }
+.site-footer p:last-child { margin-bottom: 0; }
 .footer-meta { margin-left: auto; text-align: right; }
 .email { letter-spacing: 0.02em; }
 .email-part { white-space: nowrap; }
@@ -497,6 +547,7 @@ html[lang="en"] body { line-height: 1.7; }
 /* ---------- やや狭い画面：年の目次を上に移す ---------- */
 
 @media (max-width: 80rem) {
+  .hero::before { opacity: 0.45; }   /* 文章と図が近づくので、図を薄くする */
   .archive { display: block; }
   .year-nav { position: static; max-height: none; margin-bottom: 2.5rem; }
   .year-nav ul {
@@ -513,17 +564,36 @@ html[lang="en"] body { line-height: 1.7; }
 
 @media (max-width: 44rem) {
   .site-header .wrap { padding-top: 1.25rem; padding-bottom: 0.75rem; }
-  .site-title { font-size: 1.375rem; }
-  .site-society { font-size: 0.9375rem; }
-  .site-nav ul { gap: 0.1rem 1rem; font-size: 0.875rem; }
+  .site-title { font-size: 1.3125rem; }
+  .site-society { font-size: 0.8125rem; }
+  .site-en { font-size: 0.75rem; }
+  .site-nav ul { gap: 0.1rem 0.8rem; font-size: 0.875rem; }
   .site-nav a { padding-top: 0.45rem; padding-bottom: 0.45rem; }
 
   main { padding-top: 2.25rem; padding-bottom: 3.5rem; }
-  h1 { font-size: 1.3125rem; }
-  .hero-inner { padding-top: 2rem; padding-bottom: 2.25rem; }
-  .hero-lead { font-size: 1.1875rem; line-height: 1.75; }
-    .hero-links { margin-top: 1.25rem; }
-  .button { padding: 0.5rem 1rem; font-size: 0.875rem; }
+  /* 文字の大きさ：狭い画面では、見出しと題名を本文に近い大きさに抑える */
+  h1 { font-size: 1.1875rem; }
+  .event-title, .home-upcoming .event-title { font-size: 1rem; }
+  .event-date, .event-talk, .event-speaker, .event-note, .event-venue, .event-details, .section-more { font-size: 0.875rem; }
+  .prose { font-size: 0.9375rem; }
+  .event-details .prose { font-size: inherit; }
+  /* 冒頭：文章は短く小さくし、図は下から上へ薄く消えるように敷いて背景に溶け込ませる */
+  .hero::before {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 88%;
+    opacity: 0.8;
+    -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 95%);
+    mask-image: linear-gradient(to top, #000 15%, transparent 95%);
+  }
+  .hero-inner { padding-top: 1.4rem; padding-bottom: 1.6rem; }
+  .hero-lead { font-size: 0.9375rem; line-height: 1.75; letter-spacing: 0; }
+  .lead-name { display: none; }
+  .hero-links { margin-top: 0.6rem; }
+  /* 冒頭のボタンは、枠と白地をなくして文字だけのリンクにする（後ろの図を隠さないため） */
+  .hero-links { gap: 0 1.25rem; }
+  .button { padding: 0.4rem 0; border: 0; background: none; color: var(--accent); font-size: 0.8125rem; }
+  .button:hover { background: none; color: var(--accent); text-decoration: underline; }
   .event-details .prose { padding: 0.8rem 0.8rem 0.8rem 0.9rem; }
   /* 狭い画面では、カードは左の線と薄い背景だけにして、日付が1行に収まる幅を確保する */
   .home-upcoming .event {
@@ -532,10 +602,12 @@ html[lang="en"] body { line-height: 1.7; }
     background: var(--tint);
     box-shadow: none;
   }
-  .home-upcoming .event-date { font-size: 0.875rem; }
   .page .prose blockquote { padding: 0.9rem 1rem; font-size: 1rem; line-height: 1.9; }
   .prose .note, .site-footer .note { display: block; }
-  h2 { font-size: 1.1875rem; margin-top: 3rem; }
+  h2, .prose h2 { font-size: 1.0625rem; }
+  h2 { margin-top: 3rem; }
+  .site-footer h2, .event-details .prose h2 { font-size: 0.9375rem; }
+  .page .prose h3 { font-size: 1rem; }
 
   .event {
     grid-template-columns: minmax(0, 1fr);
@@ -544,7 +616,6 @@ html[lang="en"] body { line-height: 1.7; }
     padding-bottom: 1.25rem;
   }
   .event-date { padding-top: 0; }
-  .event-time { display: inline; margin-left: 0.75em; }
 
   .year-nav a { padding-top: 0.4rem; padding-bottom: 0.4rem; }
 
@@ -557,6 +628,8 @@ html[lang="en"] body { line-height: 1.7; }
 @media print {
   .site-nav, .skip, .year-nav, .more, .hero-links, .section-more { display: none; }
   .site-header { border-top: 0; }
+  .hero { background: none; }
+  .hero::before { display: none; }
   .site-footer { background: none; }
   .archive { display: block; }
   body { display: block; min-height: 0; }
