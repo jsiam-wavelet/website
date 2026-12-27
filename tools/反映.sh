@@ -13,7 +13,7 @@
 #   ・.git と、Hugo が作るファイル（public など）には触れない。
 set -e
 SRC="${0:A:h:h}"
-DST="${WAVELET_DST:-$HOME/Documents/GitHub/website}"
+DST="${WAVELET_DST:-$HOME/Documents/GitHub/jsiam-wavelet}"
 CHECK=""; [[ "$1" == "--check" ]] && CHECK=1
 KEEP=""; [[ "$1" == "--dropbox" ]] && KEEP=1
 EXCL=(--exclude .git --exclude /public/ --exclude /resources/ --exclude .hugo_build.lock --exclude .DS_Store)

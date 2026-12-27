@@ -172,7 +172,7 @@ HUGO_PARAMS_TODAY=2027-03-10 hugo server
 
 ### パソコンの作業フォルダから反映する（GitHub Desktop を使う場合）
 
-GitHub の画面ではなく、パソコンの作業フォルダ（Dropbox など）でファイルを直す場合の流れです。作業フォルダには Git を入れず、GitHub Desktop で管理するフォルダ（Dropbox の外、`~/Documents/GitHub/website`）に写してから公開します。
+GitHub の画面ではなく、パソコンの作業フォルダ（Dropbox など）でファイルを直す場合の流れです。作業フォルダには Git を入れず、GitHub Desktop で管理するフォルダ（Dropbox の外、`~/Documents/GitHub/jsiam-wavelet`）に写してから公開します。
 
 1. 作業フォルダでファイルを直し、上の「プレビューする」で表示を確かめます。
 2. ターミナルで、作業フォルダの中から次を実行します（何が変わるかだけ見たいときは、最後に ` --check` を付けます）。
