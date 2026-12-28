@@ -652,3 +652,19 @@ html[lang="en"] body { line-height: 1.7; }
   .event { break-inside: avoid; }
   .badge { background: none; color: inherit; border: 1px solid; }
 }
+
+/* ---------- 冒頭と下の帯を紺にする（この節を消すと，生成りの冒頭に戻る．図の色は tools/make_hero_tiles.py） ---------- */
+
+@media screen {
+  .hero { background: var(--accent); border-bottom: 0; }
+  .hero-lead, .hero-page .page-title { color: #fff; }
+  .hero.hero-page::before { opacity: 0.75; }
+  .button { border-color: #f7f4ec; background: #f7f4ec; }
+  .button:hover { border-color: #fff; background: #fff; color: var(--accent); }
+
+  .site-footer { background: var(--accent); border-top: 0; color: #f3eee2; }
+  .site-footer a { color: #fff; text-decoration-color: #8fabc6; }
+  .site-footer .note { color: #c9d3dc; }
+
+  .hero a:focus-visible, .site-footer a:focus-visible { outline-color: #fff; }
+}
