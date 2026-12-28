@@ -5,14 +5,14 @@
 */
 
 :root {
-  --accent: #1f588f;        /* アクセント色（リンク、見出しの印） */
+  --accent: #0f3d66;        /* アクセント色（リンク、見出しの印） */
   --text: #1c2126;          /* 本文 */
-  --title: #1b2e41;         /* 背景の図の上に置く題名と文章（黒に近い濃紺） */
-  --muted: #5d6873;         /* 補足の文字 */
-  --line: #dfe6ec;          /* 罫線 */
-  --tint: #f4f8fb;          /* ごく薄い背景 */
-  --rule: #9fb0c0;          /* 見出しの下の線（細く、淡く） */
-  --rule-soft: #5d86ad;     /* 設立趣旨の枠と小見出しの縦線（紺より少し薄い青） */
+  --title: #152a3e;         /* 背景の図の上に置く題名と文章（黒に近い濃紺） */
+  --muted: #66615a;         /* 補足の文字 */
+  --line: #e6e0d4;          /* 罫線 */
+  --tint: #f7f4ec;          /* ごく薄い背景 */
+  --rule: #c4b89f;          /* 見出しの下の線（細く、淡く） */
+  --rule-soft: #0f3d66;     /* 設立趣旨の枠と小見出しの縦線（リンクと同じ紺） */
   --bg: #ffffff;
 
   --page: 76rem;            /* ページの最大の横幅 */
@@ -68,7 +68,7 @@ a {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  text-decoration-color: #799bbc;   /* アクセント色を薄めた色 */
+  text-decoration-color: #7f97ae;   /* アクセント色を薄めた色 */
 }
 a:hover { text-decoration-color: currentColor; }
 a:focus-visible, .skip:focus {
@@ -196,7 +196,7 @@ p { margin: 0 0 1em; }
 .hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #eaf2f9 0%, #f4f8fb 100%);
+  background: linear-gradient(180deg, #f3eee2 0%, #f7f4ec 100%);
   border-bottom: 1px solid var(--line);
 }
 /* 右側の図：信号の離散ウェーブレット変換（tools/make_hero_tiles.py で作る） */
@@ -239,10 +239,10 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
 .button {
   display: inline-block;
   padding: 0.55rem 1.25rem;
-  border: 1px solid #9ab4cd;   /* 枠は薄い青 */
+  border: 1px solid #8ea3b7;   /* 枠は薄い青 */
   border-radius: 3px;
   background: var(--bg);
-  color: #3a74a8;              /* 文字はアクセント色を少し明るくした青（白地で読みやすさの基準 4.5:1 以上） */
+  color: #0f3d66;              /* 文字はリンクと同じ紺 */
   font-size: 0.9375rem;
   line-height: 1.5;
   text-decoration: none;
@@ -269,7 +269,7 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
   padding: 1.1rem 1.4rem;
   border-left: 4px solid var(--rule-soft);
   border-radius: 3px;
-  background: #f7fafd;   /* 設立趣旨の枠は、ほかの薄い背景よりさらに薄く */
+  background: #faf8f2;   /* 設立趣旨の枠は、ほかの薄い背景よりさらに薄く */
   color: var(--text);
   font-size: 1.0625rem;
   line-height: 2;
@@ -288,7 +288,7 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
 
 /* 開催形式（対面・オンラインなど）のラベルは、種類のラベルの横に少し間をあけて並べる */
 .kind + .kind { margin-left: 0.4em; }
-.kind-format { background: #f1f4f7; color: var(--muted); }
+.kind-format { background: #f1ece0; color: var(--muted); }
 
 .home-section h2 { margin-top: 0; }
 .home-section + .home-section { margin-top: 3.5rem; }
@@ -326,7 +326,7 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
 .empty {
   margin: 1.25rem 0 0;
   padding: 1.25rem 1.5rem;
-  border: 1px dashed #c3d0dc;
+  border: 1px dashed #d3cab8;
   border-radius: 3px;
   background: var(--tint);
   color: var(--muted);
@@ -372,8 +372,8 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
   padding: 0 0.6em;
   border: 1px solid transparent;
   border-radius: 2px;
-  background: #e9eff5;          /* 題名（リンク）の青が目立つように、ラベルは灰青にする */
-  color: #45566a;
+  background: #efe9dc;          /* 題名（リンク）の紺が目立つように、ラベルは生成りにする */
+  color: #5a5346;
   font-size: 0.75rem;
   line-height: 1.7;
   letter-spacing: 0.05em;
@@ -400,7 +400,7 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
   line-height: 1.6;
   margin: 0;
 }
-.event-title a { text-decoration-color: #9fb0c0; }
+.event-title a { text-decoration-color: #c4b89f; }
 .event-title a:hover { text-decoration-color: currentColor; }
 .file-type {
   margin-left: 0.5em;
@@ -446,7 +446,7 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
   padding: 1rem 1.25rem;
   border-left: 3px solid var(--rule-soft);
   border-radius: 3px;
-  background: #f7fafd;
+  background: #faf8f2;
 }
 .event-details .prose > :last-child { margin-bottom: 0; }
 .event-details .prose h2 { font-size: 1rem; margin-top: 0; }
@@ -454,7 +454,7 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
 /* プログラムの中は青を使わない（題名やラベルの青が目立つように） */
 .event-details .prose h3 { font-size: 0.9375rem; margin: 1.25rem 0 0.5rem; padding-left: 0; border-left: 0; }
 .event-details .prose .source { color: var(--muted); font-size: 0.8125rem; }
-.event-details .prose .source a { color: inherit; text-decoration-color: #b9c2cb; }
+.event-details .prose .source a { color: inherit; text-decoration-color: #c9c1b1; }
 .event-details .prose .source a:hover { text-decoration-color: currentColor; }
 .event-details .prose > h3:first-child { margin-top: 0; }
 .event-details .prose ul { padding-left: 1.2em; }
