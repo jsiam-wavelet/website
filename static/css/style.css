@@ -12,7 +12,7 @@
   --line: #e6e0d4;          /* 罫線 */
   --tint: #f7f4ec;          /* ごく薄い背景 */
   --rule: #c4b89f;          /* 見出しの下の線（細く、淡く） */
-  --rule-soft: #0f3d66;     /* 設立趣旨の枠と小見出しの縦線（リンクと同じ紺） */
+  --rule-soft: #8aa4be;     /* 開催予定・設立趣旨の枠と小見出しの縦線（題名の下の帯と同じ、淡い青） */
   --bg: #ffffff;
 
   --page: 76rem;            /* ページの最大の横幅 */
@@ -89,7 +89,6 @@ a:focus-visible, .skip:focus {
 /* ---------- ヘッダー ---------- */
 
 .site-header {
-  border-top: 4px solid var(--accent);
   border-bottom: 1px solid var(--line);
 }
 .site-header .wrap {
@@ -641,7 +640,6 @@ html[lang="en"] body { line-height: 1.7; }
 
 @media print {
   .site-nav, .skip, .year-nav, .more, .hero-links, .section-more { display: none; }
-  .site-header { border-top: 0; }
   .hero { background: none; }
   .hero-lead, .hero-page .page-title { color: inherit; }
   .hero::before { display: none; }
@@ -651,20 +649,4 @@ html[lang="en"] body { line-height: 1.7; }
   a { color: inherit; text-decoration: none; }
   .event { break-inside: avoid; }
   .badge { background: none; color: inherit; border: 1px solid; }
-}
-
-/* ---------- 冒頭と下の帯を紺にする（この節を消すと，生成りの冒頭に戻る．図の色は tools/make_hero_tiles.py） ---------- */
-
-@media screen {
-  .hero { background: var(--accent); border-bottom: 0; }
-  .hero-lead, .hero-page .page-title { color: #fff; }
-  .hero.hero-page::before { opacity: 0.75; }
-  .button { border-color: #f7f4ec; background: #f7f4ec; }
-  .button:hover { border-color: #fff; background: #fff; color: var(--accent); }
-
-  .site-footer { background: var(--accent); border-top: 0; color: #f3eee2; }
-  .site-footer a { color: #fff; text-decoration-color: #8fabc6; }
-  .site-footer .note { color: #c9d3dc; }
-
-  .hero a:focus-visible, .site-footer a:focus-visible { outline-color: #fff; }
 }
