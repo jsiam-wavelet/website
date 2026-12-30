@@ -9,9 +9,9 @@
   --text: #1c2126;          /* 本文 */
   --title: #152a3e;         /* 背景の図の上に置く題名と文章（黒に近い濃紺） */
   --muted: #66615a;         /* 補足の文字 */
-  --line: #e6e0d4;          /* 罫線 */
+  --line: #dde3e9;          /* 罫線 */
   --tint: #f7f4ec;          /* ごく薄い背景 */
-  --rule: #c4b89f;          /* 見出しの下の線（細く、淡く） */
+  --rule: #a9bccd;          /* 見出しの下の線（細く、淡く） */
   --rule-soft: #8aa4be;     /* 開催予定・設立趣旨の枠と小見出しの縦線（題名の下の帯と同じ、淡い青） */
   --bg: #ffffff;
 
@@ -325,7 +325,7 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
 .empty {
   margin: 1.25rem 0 0;
   padding: 1.25rem 1.5rem;
-  border: 1px dashed #d3cab8;
+  border: 1px dashed var(--rule);
   border-radius: 3px;
   background: var(--tint);
   color: var(--muted);
@@ -399,8 +399,6 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
   line-height: 1.6;
   margin: 0;
 }
-.event-title a { text-decoration-color: #c4b89f; }
-.event-title a:hover { text-decoration-color: currentColor; }
 .file-type {
   margin-left: 0.5em;
   color: var(--muted);
