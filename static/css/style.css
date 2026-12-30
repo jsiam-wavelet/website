@@ -287,7 +287,6 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
 
 /* 開催形式（対面・オンラインなど）のラベルは、種類のラベルの横に少し間をあけて並べる */
 .kind + .kind { margin-left: 0.4em; }
-.kind-format { background: #f1ece0; color: var(--muted); }
 
 .home-section h2 { margin-top: 0; }
 .home-section + .home-section { margin-top: 3.5rem; }
@@ -371,8 +370,8 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
   padding: 0 0.6em;
   border: 1px solid transparent;
   border-radius: 2px;
-  background: #efe9dc;          /* 題名（リンク）の紺が目立つように、ラベルは生成りにする */
-  color: #5a5346;
+  background: #f3eee2;          /* 冒頭の帯と同じ生成り（題名の紺が目立つように、控えめにする） */
+  color: #33475b;
   font-size: 0.75rem;
   line-height: 1.7;
   letter-spacing: 0.05em;
@@ -437,13 +436,13 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
   transform: rotate(-45deg);
 }
 .event-details[open] summary::before { transform: translateY(-0.12em) rotate(45deg); }
-/* 開いた中身は、設立趣旨の枠と同じ薄い青の背景と縦線で囲む（文字は黒のまま） */
+/* 開いた中身は、ごく薄い生成りの背景と縦線で囲む（文字は黒のまま） */
 .event-details .prose {
   margin-top: 0.75rem;
   padding: 1rem 1.25rem;
   border-left: 3px solid var(--rule-soft);
   border-radius: 3px;
-  background: #faf8f2;
+  background: #fcfbf8;   /* 設立趣旨の枠よりさらに薄く */
 }
 .event-details .prose > :last-child { margin-bottom: 0; }
 .event-details .prose h2 { font-size: 1rem; margin-top: 0; }
