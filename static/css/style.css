@@ -442,7 +442,7 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
   padding: 1rem 1.25rem;
   border-left: 3px solid var(--rule-soft);
   border-radius: 3px;
-  background: #fcfbf8;   /* 設立趣旨の枠よりさらに薄く */
+  background: #fbfaf5;   /* 設立趣旨の枠よりさらに薄く */
 }
 .event-details .prose > :last-child { margin-bottom: 0; }
 .event-details .prose h2 { font-size: 1rem; margin-top: 0; }
