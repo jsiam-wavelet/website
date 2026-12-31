@@ -218,7 +218,7 @@ p { margin: 0 0 1em; }
   font-size: 1.375rem;
   color: var(--title);             /* 下のページの題名と同じ、細めの文字 */
   font-weight: 500;
-  line-height: 1.7;
+  line-height: 1.5;
   letter-spacing: 0.04em;
   text-wrap: balance;          /* 最後の行に「す．」だけが残らないよう、各行の長さをそろえる */
 }
@@ -528,23 +528,24 @@ html[lang="en"] .prose > p { line-height: 1.6; }
   border-top: 1px solid var(--line);
   background: var(--tint);
   font-size: 0.9375rem;
+  line-height: 1.75;
 }
 .site-footer .wrap {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1.5rem 3rem;
-  padding-top: 1.75rem;
-  padding-bottom: 1.75rem;
+  gap: 1.25rem 3rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
 }
 .site-footer h2 {
   font-size: 0.9375rem;
   letter-spacing: 0.08em;
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.5rem;
   padding: 0;
   border: 0;
 }
-.site-footer p { margin: 0 0 0.5em; }
+.site-footer p { margin: 0 0 0.45em; }
 .site-footer p:last-child { margin-bottom: 0; }
 .footer-meta { margin-left: auto; text-align: right; }
 .email { letter-spacing: 0.02em; }
@@ -601,7 +602,7 @@ html[lang="en"] .prose > p { line-height: 1.6; }
   .hero-inner { padding-top: 1.4rem; padding-bottom: 1.6rem; }
   .hero-page .hero-inner { padding-top: 1.35rem; padding-bottom: 1.35rem; }
   .hero-page .page-title { font-size: 1.25rem; letter-spacing: 0.06em; }
-  .hero-lead { font-size: 0.9375rem; line-height: 1.75; letter-spacing: 0; }
+  .hero-lead { font-size: 0.9375rem; line-height: 1.6; letter-spacing: 0; }
   .lead-name { display: none; }
   .hero-links { margin-top: 0.9rem; }
   /* 冒頭のボタンは、右側の図を隠さないよう、左に縦に並べて幅をそろえる */
@@ -630,8 +631,10 @@ html[lang="en"] .prose > p { line-height: 1.6; }
   }
   .event-date { padding-top: 0; }
 
-  .year-nav a { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+  .year-nav ul { gap: 0 1.1rem; padding: 0.6rem 0.9rem; line-height: 1.6; }
+  .year-nav a { padding-top: 0.2rem; padding-bottom: 0.2rem; }   /* 指で押せるよう、1行の高さは30pxほど残す */
 
+  .site-footer h2 + p { line-height: 1.55; }   /* 狭い画面で2行になる案内文だけ、行間を詰める */
   .footer-meta { margin-left: 0; text-align: left; }
   .footer-links { justify-content: flex-start; }
 }
