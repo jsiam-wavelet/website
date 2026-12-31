@@ -271,7 +271,7 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
   background: #faf8f2;   /* 設立趣旨の枠は、ほかの薄い背景よりさらに薄く */
   color: var(--text);
   font-size: 1.0625rem;
-  line-height: 2;
+  line-height: 1.75;
 }
 .page .prose blockquote p { margin: 0; }
 
@@ -487,6 +487,8 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
 
 /* ---------- 文章のページ（研究部会について、English）と、プログラムなどの本文 ---------- */
 
+/* 文章の行間は、箇条書き（1.85）より詰める */
+.prose > p { line-height: 1.7; }
 .prose h2 { font-size: 1.25rem; margin-top: 3rem; margin-bottom: 1.25rem; }
 .prose > h2:first-child { margin-top: 0; }
 .prose h3 {
@@ -518,6 +520,7 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
 .prose img { max-width: 100%; height: auto; }
 
 html[lang="en"] body { line-height: 1.7; }
+html[lang="en"] .prose > p { line-height: 1.6; }
 
 /* ---------- フッター ---------- */
 
@@ -612,7 +615,7 @@ html[lang="en"] body { line-height: 1.7; }
     background: var(--tint);
     box-shadow: none;
   }
-  .page .prose blockquote { padding: 0.9rem 1rem; font-size: 1rem; line-height: 1.9; }
+  .page .prose blockquote { padding: 0.9rem 1rem; font-size: 1rem; line-height: 1.7; }
   .prose .note, .site-footer .note { display: block; }
   h2, .prose h2 { font-size: 1.0625rem; }
   h2 { margin-top: 3rem; }
