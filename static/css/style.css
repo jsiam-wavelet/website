@@ -18,6 +18,8 @@
   --page: 76rem;            /* ページの最大の横幅 */
   --date-col: 17.5rem;       /* 一覧の日付の列の幅（日付が1行に収まる幅） */
 
+  --bar: 3rem;             /* スクロールしても上に残る、メニューの帯の高さ */
+
   --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Yu Gothic",
           "Noto Sans JP", "Noto Sans CJK JP", Meiryo, system-ui, sans-serif;
 
@@ -30,7 +32,7 @@ html {
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: calc(var(--bar) + 1.5rem);   /* 上に残るメニューの帯に見出しが隠れないようにする */
 }
 
 body {
@@ -84,13 +86,10 @@ a:focus-visible, .skip:focus {
   background: var(--bg);
   padding: 0.25rem 0.75rem;
 }
-.skip:focus { left: 0.5rem; z-index: 1; }
+.skip:focus { left: 0.5rem; z-index: 10; }
 
 /* ---------- ヘッダー ---------- */
 
-.site-header {
-  border-bottom: 1px solid var(--line);
-}
 .site-header .wrap {
   display: flex;
   flex-wrap: wrap;
@@ -105,6 +104,9 @@ a:focus-visible, .skip:focus {
 
 .site-name {
   display: inline-block;
+  position: relative;
+  z-index: 6;                  /* メニューの帯（5）より手前。帯の中の小さな名称を、上へ流れ去るまで隠す */
+  background: var(--bg);
   color: var(--text);
   text-decoration: none;
   line-height: 1.35;
@@ -140,6 +142,38 @@ a:focus-visible, .skip:focus {
 html[lang="en"] .site-society,
 html[lang="en"] .site-title { letter-spacing: 0.01em; }
 
+/* メニューの帯：下へスクロールすると画面の上端で止まる（JavaScript は使わない）。
+   広い画面では、上下の余白（マイナスの値）で名称の右側に重ねて置く。
+   余白の値はヘッダーの高さ（日本語 9rem、英語 7.5rem）の半分に合わせてあるので、
+   名称の文字の大きさやヘッダーの余白を変えたら、ここも直す。 */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  flex: none;
+  margin: -6rem 0 3rem;
+  background: var(--bg);
+}
+html[lang="en"] .site-nav { margin: -5.25rem 0 2.25rem; }
+.site-nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  min-height: var(--bar);
+}
+.nav-name { font-weight: 500; letter-spacing: 0.05em; white-space: nowrap; }
+html[lang="en"] .nav-name { letter-spacing: 0.01em; }
+/* ヘッダーの下の線：帯が止まると、その下端に付く */
+.nav-line {
+  position: sticky;
+  top: var(--bar);
+  z-index: 5;
+  flex: none;
+  height: 1px;
+  background: var(--line);
+}
+
 .site-nav ul {
   list-style: none;
   margin: 0;
@@ -149,7 +183,7 @@ html[lang="en"] .site-title { letter-spacing: 0.01em; }
   gap: 0.25rem 1.75rem;
   font-size: 0.9375rem;
 }
-.site-nav a {
+.site-nav li a {
   display: inline-block;
   padding-top: 0.3rem;
   padding-bottom: 0.3rem;
@@ -157,7 +191,8 @@ html[lang="en"] .site-title { letter-spacing: 0.01em; }
   text-decoration: none;
   border-bottom: 2px solid transparent;
 }
-.site-nav a:hover { border-bottom-color: var(--line); }
+.nav-name { color: var(--text); text-decoration: none; }
+.site-nav li a:hover { border-bottom-color: var(--line); }
 .site-nav a[aria-current="page"] {
   color: var(--accent);
   border-bottom-color: var(--accent);
@@ -467,8 +502,8 @@ html[lang="en"] .hero-page .page-title { letter-spacing: 0.02em; }
 
 .year-nav {
   position: sticky;
-  top: 1.5rem;
-  max-height: calc(100vh - 3rem);
+  top: calc(var(--bar) + 1.5rem);
+  max-height: calc(100vh - var(--bar) - 3rem);
   overflow-y: auto;
 }
 .year-nav ul {
@@ -573,6 +608,13 @@ html[lang="en"] .prose > p { line-height: 1.6; }
   }
 }
 
+/* 名称とメニューが横に並ばない幅：メニューの帯を名称の下に置く */
+@media (max-width: 50rem) {
+  .site-header .wrap { padding-bottom: 0.75rem; }
+  .site-nav, html[lang="en"] .site-nav { margin: 0; }
+  .nav-name { display: none; }
+}
+
 /* ---------- スマートフォンなど幅の狭い画面：縦に1列 ---------- */
 
 @media (max-width: 44rem) {
@@ -581,7 +623,7 @@ html[lang="en"] .prose > p { line-height: 1.6; }
   .site-society { font-size: 0.8125rem; }
   .site-en { font-size: 0.75rem; }
   .site-nav ul { gap: 0.1rem 0.8rem; font-size: 0.875rem; }
-  .site-nav a { padding-top: 0.45rem; padding-bottom: 0.45rem; }
+  .site-nav li a { padding-top: 0.45rem; padding-bottom: 0.45rem; }
 
   main { padding-top: 2.25rem; padding-bottom: 3.5rem; }
   /* 文字の大きさ：狭い画面では、見出しと題名を本文に近い大きさに抑える */
@@ -639,10 +681,16 @@ html[lang="en"] .prose > p { line-height: 1.6; }
   .footer-links { justify-content: flex-start; }
 }
 
+/* とても狭い画面：メニューを1行に収める */
+@media (max-width: 22rem) {
+  .site-nav ul { gap: 0 0.5rem; font-size: 0.78rem; }
+}
+
 /* ---------- 印刷 ---------- */
 
 @media print {
   .site-nav, .skip, .year-nav, .more, .hero-links, .section-more { display: none; }
+  .nav-line { position: static; }
   .hero { background: none; }
   .hero-lead, .hero-page .page-title { color: inherit; }
   .hero::before { display: none; }
